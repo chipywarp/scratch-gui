@@ -1,43 +1,43 @@
 const guiColors = {
     'color-scheme': 'dark',
 
-    'ui-primary': '#111111',
-    'ui-secondary': '#1e1e1e',
-    'ui-tertiary': '#2e2e2e',
+    'ui-primary': '#0f1411',
+    'ui-secondary': '#161d18',
+    'ui-tertiary': '#232e26',
 
-    'ui-modal-overlay': '#333333aa',
-    'ui-modal-background': '#111111',
-    'ui-modal-foreground': '#eeeeee',
-    'ui-modal-header-background': '#333333',
+    'ui-modal-overlay': '#0a0f0caa',
+    'ui-modal-background': '#131915',
+    'ui-modal-foreground': '#eef5ef',
+    'ui-modal-header-background': '#234a1a',
     'ui-modal-header-foreground': '#ffffff',
 
-    'ui-white': '#111111',
+    'ui-white': '#131915',
 
-    'ui-black-transparent': '#ffffff26',
+    'ui-black-transparent': '#d8f0dc24',
 
-    'text-primary': '#eeeeee',
+    'text-primary': '#eef5ef',
 
-    'menu-bar-background': '#333333',
+    'menu-bar-background': '#1f4217',
 
-    'assets-background': '#111111',
+    'assets-background': '#111713',
 
-    'input-background': '#1e1e1e',
+    'input-background': '#1a231d',
 
-    'popover-background': '#1e1e1e',
+    'popover-background': '#1a231d',
 
-    'badge-background': '#16202c',
-    'badge-border': '#203652',
+    'badge-background': '#1d3317',
+    'badge-border': '#3b6b28',
 
-    'fullscreen-background': '#111111',
-    'fullscreen-accent': '#111111',
+    'fullscreen-background': '#0c100d',
+    'fullscreen-accent': '#141c17',
 
-    'page-background': '#111111',
-    'page-foreground': '#eeeeee',
+    'page-background': '#0f1411',
+    'page-foreground': '#eef5ef',
 
     'project-title-inactive': 'var(--ui-secondary)',
-    'project-title-hover': '#ffffff3f',
+    'project-title-hover': '#7ce03833',
 
-    'link-color': '#44aaff',
+    'link-color': '#85e645',
 
     'filter-icon-black': 'invert(100%)',
     'filter-icon-gray': 'grayscale(100%) brightness(1.7)',
@@ -47,29 +47,29 @@ const guiColors = {
 };
 
 const blockColors = {
-    insertionMarker: '#cccccc',
-    workspace: '#1e1e1e',
-    toolboxSelected: '#1e1e1e',
-    toolboxText: '#cccccc',
-    toolbox: '#111111',
-    flyout: '#111111',
-    scrollbar: '#666666',
-    valueReportBackground: '#1e1e1e',
-    valueReportBorder: '#333333',
-    valueReportForeground: '#eeeeee',
-    contextMenuBackground: '#111111',
-    contextMenuBorder: '#ffffff26',
-    contextMenuForeground: '#eeeeee',
-    contextMenuActiveBackground: '#2e2e2e',
-    contextMenuDisabledForeground: '#666666',
-    flyoutLabelColor: '#cccccc',
-    checkboxInactiveBackground: '#222222',
-    checkboxInactiveBorder: '#c8c8c8',
-    buttonBorder: '#c6c6c6',
-    buttonActiveBackground: '#222222',
-    buttonForeground: '#cccccc',
+    insertionMarker: '#85e645',
+    workspace: '#161d18',
+    toolboxSelected: '#202b23',
+    toolboxText: '#dce8dd',
+    toolbox: '#0f1411',
+    flyout: '#121814',
+    scrollbar: '#495c4e',
+    valueReportBackground: '#1a231d',
+    valueReportBorder: '#324237',
+    valueReportForeground: '#eef5ef',
+    contextMenuBackground: '#141b16',
+    contextMenuBorder: '#d8f0dc24',
+    contextMenuForeground: '#eef5ef',
+    contextMenuActiveBackground: '#263829',
+    contextMenuDisabledForeground: '#687a6b',
+    flyoutLabelColor: '#dce8dd',
+    checkboxInactiveBackground: '#1e2821',
+    checkboxInactiveBorder: '#a8bfa9',
+    buttonBorder: '#9cb59f',
+    buttonActiveBackground: '#233126',
+    buttonForeground: '#dce8dd',
     zoomIconFilter: 'invert(100%)',
-    gridColor: '#484848'
+    gridColor: '#2a382e'
 };
 
 export {
