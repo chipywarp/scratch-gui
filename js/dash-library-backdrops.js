@@ -1,0 +1,14 @@
+"use strict";
+(Array.isArray(self["webpackChunkGUI"]) ? self["webpackChunkGUI"] : (self["webpackChunkGUI"] = [])).push([["dash-library-backdrops"],{
+
+/***/ "./src/lib/libraries/dash-assets/generated-backdrops.json"
+/*!****************************************************************!*\
+  !*** ./src/lib/libraries/dash-assets/generated-backdrops.json ***!
+  \****************************************************************/
+(module) {
+
+module.exports = /*#__PURE__*/JSON.parse('[{"name":"Circles 2","tags":["dash","patterns"],"bitmapResolution":1,"dataFormat":"svg","rotationCenterX":240,"rotationCenterY":180,"src":{"library":"dash","path":"/backdrops/Circles%202.svg"}},{"name":"Confetti","tags":["dash","patterns"],"bitmapResolution":1,"dataFormat":"svg","rotationCenterX":244,"rotationCenterY":187.5,"src":{"library":"dash","path":"/backdrops/Confetti.svg"}},{"name":"Gaming Shapes","tags":["dash","patterns"],"bitmapResolution":1,"dataFormat":"svg","rotationCenterX":240,"rotationCenterY":180.5,"src":{"library":"dash","path":"/backdrops/Gaming%20Shapes.svg"}},{"name":"Grid","tags":["dash","patterns"],"bitmapResolution":1,"dataFormat":"svg","rotationCenterX":240,"rotationCenterY":180,"src":{"library":"dash","path":"/backdrops/Grid.svg"}},{"name":"Lines","tags":["dash","patterns"],"bitmapResolution":1,"dataFormat":"svg","rotationCenterX":240,"rotationCenterY":180,"src":{"library":"dash","path":"/backdrops/Lines.svg"}}]');
+
+/***/ }
+
+}]);
