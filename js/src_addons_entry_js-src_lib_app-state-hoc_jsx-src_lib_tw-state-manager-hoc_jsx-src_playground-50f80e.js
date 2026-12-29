@@ -8458,10 +8458,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _tw_error_svg__WEBPACK_IMPORTED_MODULE_53___default = /*#__PURE__*/__webpack_require__.n(_tw_error_svg__WEBPACK_IMPORTED_MODULE_53__);
 /* harmony import */ var _tw_advanced_svg__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(/*! ./tw-advanced.svg */ "./src/components/menu-bar/tw-advanced.svg");
 /* harmony import */ var _tw_advanced_svg__WEBPACK_IMPORTED_MODULE_54___default = /*#__PURE__*/__webpack_require__.n(_tw_advanced_svg__WEBPACK_IMPORTED_MODULE_54__);
-/* harmony import */ var _dash_png__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(/*! ./dash.png */ "./src/components/menu-bar/dash.png");
-/* harmony import */ var _dash_png__WEBPACK_IMPORTED_MODULE_55___default = /*#__PURE__*/__webpack_require__.n(_dash_png__WEBPACK_IMPORTED_MODULE_55__);
-/* harmony import */ var _dash_new_year_svg__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(/*! ./dash-new-year.svg */ "./src/components/menu-bar/dash-new-year.svg");
-/* harmony import */ var _dash_new_year_svg__WEBPACK_IMPORTED_MODULE_56___default = /*#__PURE__*/__webpack_require__.n(_dash_new_year_svg__WEBPACK_IMPORTED_MODULE_56__);
+/* harmony import */ var _chickenmod_svg__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(/*! ./chickenmod.svg */ "./src/components/menu-bar/chickenmod.svg");
+/* harmony import */ var _chickenmod_svg__WEBPACK_IMPORTED_MODULE_55___default = /*#__PURE__*/__webpack_require__.n(_chickenmod_svg__WEBPACK_IMPORTED_MODULE_55__);
+/* harmony import */ var _chickenmodsnow_svg__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(/*! ./chickenmodsnow.svg */ "./src/components/menu-bar/chickenmodsnow.svg");
+/* harmony import */ var _chickenmodsnow_svg__WEBPACK_IMPORTED_MODULE_56___default = /*#__PURE__*/__webpack_require__.n(_chickenmodsnow_svg__WEBPACK_IMPORTED_MODULE_56__);
 /* harmony import */ var _dash_zippr_collab_logo_svg__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(/*! ./dash-zippr-collab-logo.svg */ "./src/components/menu-bar/dash-zippr-collab-logo.svg");
 /* harmony import */ var _icon_search_png__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(/*! ./icon--search.png */ "./src/components/menu-bar/icon--search.png");
 /* harmony import */ var _icon_search_png__WEBPACK_IMPORTED_MODULE_58___default = /*#__PURE__*/__webpack_require__.n(_icon_search_png__WEBPACK_IMPORTED_MODULE_58__);
@@ -8534,7 +8534,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-// eslint-disable-next-line no-unused-vars
+// unused Dash Logo For ZIPPR Collab
 
 
 
@@ -9066,8 +9066,8 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_7__.Component {
       rel: "noreferrer",
       target: "_blank"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_7__.createElement("img", {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_44__.dashLogo,
-      src: (0,_components_dash_new_year_mode_new_year_mode_jsx__WEBPACK_IMPORTED_MODULE_34__.isNewYearMode)() ? (_dash_new_year_svg__WEBPACK_IMPORTED_MODULE_56___default()) : (_dash_png__WEBPACK_IMPORTED_MODULE_55___default()),
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_44__.ChickenModLogo,
+      src: (0,_components_dash_new_year_mode_new_year_mode_jsx__WEBPACK_IMPORTED_MODULE_34__.isNewYearMode)() ? (_chickenmodsnow_svg__WEBPACK_IMPORTED_MODULE_56___default()) : (_chickenmod_svg__WEBPACK_IMPORTED_MODULE_55___default()),
       draggable: false
     })), this.props.isPlayerOnly && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_7__.createElement(_divider_divider_jsx__WEBPACK_IMPORTED_MODULE_14__["default"], {
       className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_44__.divider
@@ -70338,6 +70338,26 @@ module.exports = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUiIGhlaWdodD0iMTIi
 
 /***/ },
 
+/***/ "./src/components/menu-bar/chickenmod.svg"
+/*!************************************************!*\
+  !*** ./src/components/menu-bar/chickenmod.svg ***!
+  \************************************************/
+(module, __unused_webpack_exports, __webpack_require__) {
+
+module.exports = __webpack_require__.p + "static/assets/f5c2f0a0e25b9a53a119b8adc67f0e1a.svg";
+
+/***/ },
+
+/***/ "./src/components/menu-bar/chickenmodsnow.svg"
+/*!****************************************************!*\
+  !*** ./src/components/menu-bar/chickenmodsnow.svg ***!
+  \****************************************************/
+(module, __unused_webpack_exports, __webpack_require__) {
+
+module.exports = __webpack_require__.p + "static/assets/95c5fe11bc5cb9fcbb10f9fc47000a23.svg";
+
+/***/ },
+
 /***/ "./src/components/menu-bar/dash-custom-font.svg"
 /*!******************************************************!*\
   !*** ./src/components/menu-bar/dash-custom-font.svg ***!
@@ -70345,16 +70365,6 @@ module.exports = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUiIGhlaWdodD0iMTIi
 (module) {
 
 module.exports = "data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSIyNiIgaGVpZ2h0PSIyNiIgdmlld0JveD0iMCwwLDI2LDI2Ij48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMjI3LC0xNjcpIj48ZyBzdHJva2U9Im5vbmUiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCI+PHBhdGggZD0iTTI0MCwxOTNjLTcuMTc5NywwIC0xMywtNS44MjAzIC0xMywtMTN2MGMwLC03LjE3OTcgNS44MjAzLC0xMyAxMywtMTN2MGM3LjE3OTcsMCAxMyw1LjgyMDMgMTMsMTN2MGMwLDcuMTc5NyAtNS44MjAzLDEzIC0xMywxM3oiIGZpbGw9IiNlNWYwZmYiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0yMjkuMTM4ODksMTgwYzAsLTUuOTk4NDIgNC44NjI2OSwtMTAuODYxMTEgMTAuODYxMTEsLTEwLjg2MTExYzUuOTk4NDIsMCAxMC44NjExMSw0Ljg2MjY5IDEwLjg2MTExLDEwLjg2MTExYzAsNS45OTg0MiAtNC44NjI2OCwxMC44NjExMSAtMTAuODYxMTEsMTAuODYxMTFjLTUuOTk4NDIsMCAtMTAuODYxMTEsLTQuODYyNjkgLTEwLjg2MTExLC0xMC44NjExMXoiIGZpbGw9IiMwMGQxYzciIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0yMzIuNTY3NDksMTgzLjcwODk4aDIuOTQ0Njd2LTAuNTI3MjJsLTEuMjQ3MywtMC4xNjcxNmwwLjcwNzIzLC0yLjA5NTk5aDIuOTgzMjVsMC43MDcyMywyLjEwODg1bC0xLjI2MDE3LDAuMTU0M3YwLjUyNzIyaDMuNDk3NjF2LTAuNTI3MjJsLTAuOTY0NDIsLTAuMTE1NzNsLTIuNzM4OTMsLTguMDIzOTJoLTAuODEwMTFsLTIuNzM4OTMsNy45NzI0OWwtMS4wODAxNCwwLjE2NzE2ek0yMzcuNzYyNDYsMTgwLjMxNDI0aC0yLjU4NDYzbDEuMjk4NzQsLTMuODE5MDh6TTI0My43Mjg5NywxODMuMDI3NDZjLTAuNTkxNTEsMCAtMS4wMjg3MSwtMC4yNzAwNCAtMS4wMjg3MSwtMC45NTE1NmMwLC0wLjM4NTc2IDAuMTQxNDUsLTAuODc0NCAxLjI2MDE3LC0xLjMxMTZjMC4yNzAwNCwtMC4xMDI4NyAwLjczMjk2LC0wLjI1NzE4IDEuMTgzMDIsLTAuMzg1Nzd2MS45ODAyNmMtMC43MzI5NiwwLjUxNDM1IC0wLjk3NzI4LDAuNjY4NjYgLTEuNDE0NDgsMC42Njg2NnpNMjQ2LjMyNjQ2LDE4My44Mzc1N2MwLjQ1MDA2LDAgMC44MTAxMSwtMC4xNjcxNyAxLjExODcyLC0wLjY2ODY3bC0wLjI1NzE4LC0wLjI4Mjg5Yy0wLjE0MTQ1LDAuMTY3MTcgLTAuMjgyODksMC4yODI4OSAtMC41MDE1LDAuMjgyODljLTAuMjgyODksMCAtMC40NjI5MiwtMC4yMDU3NCAtMC40NjI5MiwtMC43NTg2N3YtMi43Mzg5NGMwLC0xLjYyMDIyIC0wLjY0Mjk0LC0yLjIzNzQ0IC0xLjk5MzEyLC0yLjIzNzQ0Yy0xLjMxMTYsMCAtMi4yNjMxNiwwLjYxNzIzIC0yLjUwNzQ3LDEuNTk0NWMwLjAzODU4LDAuMzM0MzMgMC4yNDQzMiwwLjUyNzIxIDAuNjA0MzcsMC41MjcyMWMwLjM0NzE5LDAgMC41NTI5MywtMC4yMTg2IDAuNjY4NjYsLTAuNjE3MjJsMC4yNDQzMiwtMC44MzU4MmMwLjI3MDA0LC0wLjA2NDI5IDAuNTAxNDksLTAuMDc3MTUgMC42OTQzOCwtMC4wNzcxNWMwLjg0ODY4LDAgMS4yMDg3MywwLjMwODYxIDEuMjA4NzMsMS41NTU5MnYwLjMyMTQ3Yy0wLjUxNDM1LDAuMTE1NzMgLTEuMDU0NDIsMC4yODI4OSAtMS40NTMwNSwwLjQyNDM0Yy0xLjczNTk0LDAuNjMwMDkgLTIuMTM0NTcsMS4yMDg3MyAtMi4xMzQ1NywxLjk0MTY5YzAsMS4wNjcyOCAwLjc4NDM5LDEuNjA3MzUgMS43MjMwOCwxLjYwNzM1YzAuNzU4NjcsMCAxLjE4MzAxLC0wLjMzNDMzIDEuODkwMjUsLTEuMDI4NzFjMC4xMDI4NywwLjYwNDM3IDAuNTQwMDgsMC45OTAxNCAxLjE1NzMsMC45OTAxNHoiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMC41Ii8+PC9nPjwvZz48L3N2Zz48IS0tcm90YXRpb25DZW50ZXI6MTM6MTMtLT4="
-
-/***/ },
-
-/***/ "./src/components/menu-bar/dash-new-year.svg"
-/*!***************************************************!*\
-  !*** ./src/components/menu-bar/dash-new-year.svg ***!
-  \***************************************************/
-(module, __unused_webpack_exports, __webpack_require__) {
-
-module.exports = __webpack_require__.p + "static/assets/6b7a81832fede6a938c2a1425f786d07.svg";
 
 /***/ },
 
@@ -70385,16 +70395,6 @@ module.exports = "data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJo
 (module, __unused_webpack_exports, __webpack_require__) {
 
 module.exports = __webpack_require__.p + "static/assets/563be8887ff41c91715d4d289a1ce9ae.svg";
-
-/***/ },
-
-/***/ "./src/components/menu-bar/dash.png"
-/*!******************************************!*\
-  !*** ./src/components/menu-bar/dash.png ***!
-  \******************************************/
-(module, __unused_webpack_exports, __webpack_require__) {
-
-module.exports = __webpack_require__.p + "static/assets/8b6dbeced2aabdb7501ad6df8cba1464.png";
 
 /***/ },
 

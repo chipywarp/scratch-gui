@@ -1315,6 +1315,26 @@ var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js
 
 /***/ },
 
+/***/ "./src/components/menu-bar/dash-new-year.svg"
+/*!***************************************************!*\
+  !*** ./src/components/menu-bar/dash-new-year.svg ***!
+  \***************************************************/
+(module, __unused_webpack_exports, __webpack_require__) {
+
+module.exports = __webpack_require__.p + "static/assets/6b7a81832fede6a938c2a1425f786d07.svg";
+
+/***/ },
+
+/***/ "./src/components/menu-bar/dash.png"
+/*!******************************************!*\
+  !*** ./src/components/menu-bar/dash.png ***!
+  \******************************************/
+(module, __unused_webpack_exports, __webpack_require__) {
+
+module.exports = __webpack_require__.p + "static/assets/8b6dbeced2aabdb7501ad6df8cba1464.png";
+
+/***/ },
+
 /***/ "./src/playground/messages/icon--commented.svg"
 /*!*****************************************************!*\
   !*** ./src/playground/messages/icon--commented.svg ***!
