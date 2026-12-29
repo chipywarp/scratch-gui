@@ -720,6 +720,7 @@ class MenuBar extends React.Component {
                         >
                             <img
                                 className={styles.ChickenModLogo}
+                                style={{height: '24px', width: 'auto'}}
                                 src={isNewYearMode() ? ChickenModNewYearLogo : ChickenModLogo}
                                 draggable={false}
                             />
