@@ -70,12 +70,12 @@ class NormalArray extends Array {
       // Convert custom types to empty NormalArray
       super();
     } else if (Array.isArray(value)) {
-      // Convert any array to NormalArray
-      if (value.length === 1) {
-        super();
-        this[0] = value[0];
-      } else {
-        super(...value);
+      // Convert any array to NormalArray without spreading onto the call stack
+      super();
+      const len = value.length;
+      this.length = len;
+      for (let i = 0; i < len; i++) {
+        this[i] = value[i];
       }
     } else {
       // Otherwise, create empty NormalArray
@@ -156,20 +156,15 @@ const Cast = __webpack_require__(/*! ../util/cast */ "./node_modules/scratch-vm/
  * NormalObject class that extends Map and used in projects instead of JS Object.
  */
 
-const prepareEntryArray = entryArray => entryArray.reduce((acc, entry) => {
-  if (acc.error) return acc;
-  if (!Array.isArray(entry) || entry.length < 2) return {
-    result: [],
-    error: true
-  };
-  return {
-    result: [...acc.result, [Cast.toString(entry[0]), entry[1]]],
-    error: false
-  };
-}, {
-  result: [],
-  error: false
-}).result;
+const prepareEntryArray = entryArray => {
+  const result = new Array(entryArray.length);
+  for (let i = 0; i < entryArray.length; i++) {
+    const entry = entryArray[i];
+    if (!Array.isArray(entry) || entry.length < 2) return [];
+    result[i] = [Cast.toString(entry[0]), entry[1]];
+  }
+  return result;
+};
 class NormalObject extends Map {
   /**
    * @constructor
@@ -1383,6 +1378,12 @@ module.exports = {
 const Color = __webpack_require__(/*! ./color */ "./node_modules/scratch-vm/src/util/color.js");
 let NormalArray;
 let NormalObject;
+const ensureDashTypes = () => {
+  if (!NormalArray || !NormalObject) {
+    NormalArray = __webpack_require__(/*! ../data-types/dash-normal-array */ "./node_modules/scratch-vm/src/data-types/dash-normal-array.js");
+    NormalObject = __webpack_require__(/*! ../data-types/dash-normal-object */ "./node_modules/scratch-vm/src/data-types/dash-normal-object.js");
+  }
+};
 
 /**
  * @fileoverview
@@ -1483,13 +1484,7 @@ class Cast {
     }
     // Stringify JSON values
     if (Cast.isNormalArray(value) || Cast.isNormalObject(value)) {
-      return JSON.stringify(value, (key, serializedValue) => {
-        if (Cast.isCustomType(serializedValue)) return String(serializedValue);
-        if (Cast.isNormalObject(serializedValue)) {
-          return Object.fromEntries(serializedValue.entries().toArray());
-        }
-        return serializedValue;
-      });
+      return JSON.stringify(value, Cast.jsonReplacer);
     }
     // Coerce other values
     return String(value);
@@ -1511,13 +1506,7 @@ class Cast {
     }
     try {
       // Try to parse
-      const result = JSON.parse(value, (key, parsedValue) => {
-        if (Array.isArray(parsedValue)) return new NormalArray(parsedValue);
-        if (typeof parsedValue === 'object' && parsedValue instanceof Object) {
-          return new NormalObject(Object.entries(parsedValue));
-        }
-        return parsedValue;
-      });
+      const result = JSON.parse(value, Cast.jsonReviver);
       return Cast.isNormalArray(result) ? result : new NormalArray();
     } catch (_unused) {
       return new NormalArray();
@@ -1540,13 +1529,7 @@ class Cast {
     }
     try {
       // Try to parse
-      const result = JSON.parse(value, (key, parsedValue) => {
-        if (Array.isArray(parsedValue)) return new NormalArray(parsedValue);
-        if (typeof parsedValue === 'object' && parsedValue instanceof Object) {
-          return new NormalObject(Object.entries(parsedValue));
-        }
-        return parsedValue;
-      });
+      const result = JSON.parse(value, Cast.jsonReviver);
       return Cast.isNormalObject(result) ? result : new NormalObject();
     } catch (_unused2) {
       return new NormalObject();
@@ -1570,13 +1553,7 @@ class Cast {
     }
     try {
       // Try to parse
-      const result = JSON.parse(value, (key, parsedValue) => {
-        if (Array.isArray(parsedValue)) return new NormalArray(parsedValue);
-        if (typeof parsedValue === 'object' && parsedValue instanceof Object) {
-          return new NormalObject(Object.entries(parsedValue));
-        }
-        return parsedValue;
-      });
+      const result = JSON.parse(value, Cast.jsonReviver);
       return Cast.isNormalArray(result) || Cast.isNormalObject(result) ? result : arrayIfFail ? new NormalArray() : new NormalObject();
     } catch (_unused3) {
       return arrayIfFail ? new NormalArray() : new NormalObject();
@@ -1689,11 +1666,32 @@ class Cast {
    * @param {*} val Value to check.
    * @return {boolean} True if argument is a NormalArray.
    */
-  static isNormalArray(val) {
-    if (!NormalArray && !NormalObject) {
-      NormalArray = __webpack_require__(/*! ../data-types/dash-normal-array */ "./node_modules/scratch-vm/src/data-types/dash-normal-array.js");
-      NormalObject = __webpack_require__(/*! ../data-types/dash-normal-object */ "./node_modules/scratch-vm/src/data-types/dash-normal-object.js");
+  static jsonReplacer(key, serializedValue) {
+    if (typeof serializedValue !== 'object' || serializedValue === null) {
+      return serializedValue;
     }
+    if (Cast.isCustomType(serializedValue)) return String(serializedValue);
+    if (Cast.isNormalObject(serializedValue)) {
+      return Object.fromEntries(serializedValue);
+    }
+    return serializedValue;
+  }
+  static jsonReviver(key, parsedValue) {
+    if (typeof parsedValue !== 'object' || parsedValue === null) {
+      return parsedValue;
+    }
+    ensureDashTypes();
+    if (Array.isArray(parsedValue)) return new NormalArray(parsedValue);
+    if (parsedValue instanceof Object) {
+      return new NormalObject(Object.entries(parsedValue));
+    }
+    return parsedValue;
+  }
+  static isNormalArray(val) {
+    if (typeof val !== 'object' || val === null) {
+      return false;
+    }
+    ensureDashTypes();
     return val instanceof NormalArray && !Cast.isCustomType(val);
   }
 
@@ -1703,10 +1701,10 @@ class Cast {
    * @return {boolean} True if argument is a NormalObject.
    */
   static isNormalObject(val) {
-    if (!NormalArray && !NormalObject) {
-      NormalArray = __webpack_require__(/*! ../data-types/dash-normal-array */ "./node_modules/scratch-vm/src/data-types/dash-normal-array.js");
-      NormalObject = __webpack_require__(/*! ../data-types/dash-normal-object */ "./node_modules/scratch-vm/src/data-types/dash-normal-object.js");
+    if (typeof val !== 'object' || val === null) {
+      return false;
     }
+    ensureDashTypes();
     return val instanceof NormalObject && !Cast.isCustomType(val);
   }
 
@@ -1717,7 +1715,10 @@ class Cast {
    */
   static isCustomType(val) {
     var _val$constructor;
-    return (val === null || val === void 0 ? void 0 : (_val$constructor = val.constructor) === null || _val$constructor === void 0 ? void 0 : _val$constructor.prototype) !== Object.prototype && typeof (val === null || val === void 0 ? void 0 : val.customId) === 'string';
+    if (typeof val !== 'object' || val === null) {
+      return false;
+    }
+    return ((_val$constructor = val.constructor) === null || _val$constructor === void 0 ? void 0 : _val$constructor.prototype) !== Object.prototype && typeof val.customId === 'string';
   }
   static get LIST_INVALID() {
     return 'INVALID';
@@ -4192,4 +4193,4 @@ __webpack_require__.g.ScratchExtensions = createScratchX(__webpack_require__.g.S
 
 /******/ })()
 ;
-//# sourceMappingURL=extension-worker.9d197b58772cc8040fdb.js.map
+//# sourceMappingURL=extension-worker.4405b0ba5e1fb875830f.js.map

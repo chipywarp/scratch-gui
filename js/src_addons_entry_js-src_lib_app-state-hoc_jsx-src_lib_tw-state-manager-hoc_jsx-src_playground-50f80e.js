@@ -9067,6 +9067,10 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_7__.Component {
       target: "_blank"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_7__.createElement("img", {
       className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_44__.ChickenModLogo,
+      style: {
+        height: '24px',
+        width: 'auto'
+      },
       src: (0,_components_dash_new_year_mode_new_year_mode_jsx__WEBPACK_IMPORTED_MODULE_34__.isNewYearMode)() ? (_chickenmodsnow_svg__WEBPACK_IMPORTED_MODULE_56___default()) : (_chickenmod_svg__WEBPACK_IMPORTED_MODULE_55___default()),
       draggable: false
     })), this.props.isPlayerOnly && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_7__.createElement(_divider_divider_jsx__WEBPACK_IMPORTED_MODULE_14__["default"], {
