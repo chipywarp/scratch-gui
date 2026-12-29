@@ -99,7 +99,7 @@ import editIcon from './icon--edit.svg';
 import addonsIcon from './addons.svg';
 import errorIcon from './tw-error.svg';
 import advancedIcon from './tw-advanced.svg';
-import ChickenModLogo from './chickenmod.png';
+import ChickenModLogo from './chickenmod.svg';
 import ChickenModNewYearLogo from './chickenmodsnow.svg';
 // unused Dash Logo For ZIPPR Collab
 import dashZipprCollabLogo from './dash-zippr-collab-logo.svg';
