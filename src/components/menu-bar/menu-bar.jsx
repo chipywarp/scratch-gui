@@ -99,10 +99,11 @@ import editIcon from './icon--edit.svg';
 import addonsIcon from './addons.svg';
 import errorIcon from './tw-error.svg';
 import advancedIcon from './tw-advanced.svg';
-import dashLogo from './dash.png';
-import dashNewYearLogo from './dash-new-year.svg';
-// eslint-disable-next-line no-unused-vars
+import ChickenModLogo from './chickenmod.png';
+import ChickenModNewYearLogo from './chickenmodsnow.svg';
+// unused Dash Logo For ZIPPR Collab
 import dashZipprCollabLogo from './dash-zippr-collab-logo.svg';
+
 import searchIcon from './icon--search.png';
 
 import ninetiesLogo from './nineties_logo.svg';
@@ -718,8 +719,8 @@ class MenuBar extends React.Component {
                             target="_blank"
                         >
                             <img
-                                className={styles.dashLogo}
-                                src={isNewYearMode() ? dashNewYearLogo : dashLogo}
+                                className={styles.ChickenModLogo}
+                                src={isNewYearMode() ? ChickenModNewYearLogo : ChickenModLogo}
                                 draggable={false}
                             />
                         </a>
