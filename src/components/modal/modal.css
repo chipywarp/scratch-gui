@@ -11,6 +11,8 @@
     z-index: $z-index-modal;
     background-color: $ui-modal-overlay;
     color: $ui-modal-foreground;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
 }
 
 .modal-content * {
@@ -20,13 +22,38 @@
 .modal-content {
     margin: 100px auto;
     outline: none;
-    border: 4px solid $ui-white-transparent;
+    border: 1px solid $ui-black-transparent;
     padding: 0;
-    border-radius: $space;
+    border-radius: 6px;
     user-select: none;
 
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
     overflow: hidden;
+    background-color: $ui-modal-background;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35), 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content.is-window {
+    display: flex;
+    flex-direction: column;
+    resize: both;
+    min-width: 320px;
+    min-height: 180px;
+    max-width: 98vw;
+    max-height: 96vh;
+}
+
+.modal-content.is-minimized {
+    min-height: 0;
+    height: auto !important;
+    resize: none;
+}
+
+.modal-content.is-maximized {
+    border-radius: 0;
+    border: none;
+    resize: none;
+    box-shadow: none;
 }
 
 .modal-content.full-screen {
@@ -42,20 +69,32 @@
 
     background-color: $ui-secondary;
 
-    /* Default modal resets */
     margin: 0;
     border: none;
     border-radius: 0;
+    box-shadow: none;
 }
 
+.window-inner {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
 
-/*
-    Modal header has 3 items:
-    |filter     title       x|
+.window-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
 
-    Use the same width for both side item containers,
-    so that title remains centered
-*/
+.window-body-hidden {
+    display: none;
+}
+
 $sides: 20rem;
 
 .header {
@@ -63,6 +102,7 @@ $sides: 20rem;
     flex-direction: row;
     flex-wrap: nowrap;
     justify-content: flex-start;
+    align-items: center;
     height: $library-header-height;
 
     box-sizing: border-box;
@@ -70,15 +110,26 @@ $sides: 20rem;
     background-color: $ui-modal-header-background;
     color: $ui-modal-header-foreground;
 
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 1rem;
-    font-weight: normal;
+    font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.window-header {
+    height: 2.35rem;
+    cursor: move;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.window-header:active {
+    cursor: grabbing;
 }
 
 .header-item {
     display: flex;
     align-items: center;
-    padding: 1rem;
+    padding: 0 0.75rem;
     text-decoration: none;
     user-select: none;
 }
@@ -91,6 +142,12 @@ $sides: 20rem;
     margin-left: 0.5rem;
 }
 
+.header-image {
+    width: 1rem;
+    height: 1rem;
+    object-fit: contain;
+}
+
 .header-item-filter {
     display: flex;
     flex-basis: $sides;
@@ -99,19 +156,23 @@ $sides: 20rem;
 
 .header-item-title {
     flex-grow: 1;
-    flex-shrink: 0;
-    justify-content: center;
+    flex-shrink: 1;
+    min-width: 0;
+    justify-content: flex-start;
     user-select: none;
-    letter-spacing: 0.4px;
-    cursor: default;
+    letter-spacing: 0.2px;
+    cursor: inherit;
+    padding-left: 0.85rem;
 }
 
-[dir="ltr"] .header-item-title {
-    margin: 0 -$sides 0 0;
+.header-title-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-[dir="rtl"] .header-item-title {
-    margin: 0 0 0 -$sides;
+.full-screen .header-item-title {
+    justify-content: center;
 }
 
 .full-screen [dir="ltr"] .header-item-title {
@@ -123,14 +184,64 @@ $sides: 20rem;
 }
 
 .header-item-close {
-    flex-basis: $sides;
+    flex: 0 0 auto;
     justify-content: flex-end;
+    padding: 0;
+    height: 100%;
     z-index: 1;
 }
 
 .full-screen .header-item-close {
     order: -1;
+    flex-basis: $sides;
     justify-content: flex-start;
+    padding: 1rem;
+}
+
+/* Windows 10 Title-bar Buttons */
+.win-controls {
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+}
+
+.win-button {
+    width: 2.85rem;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: $ui-modal-header-foreground;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.win-button:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.win-button:active {
+    background-color: rgba(255, 255, 255, 0.24);
+}
+
+.win-button-close:hover {
+    background-color: #e81123;
+}
+
+.win-button-close:active {
+    background-color: #b80c1a;
+}
+
+.win-icon-img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    pointer-events: none;
+    filter: invert(1);
 }
 
 .back-button {
@@ -144,16 +255,8 @@ $sides: 20rem;
 }
 
 .header-item-help {
-    padding: 0;
+    padding: 0 0 0 0.5rem;
     z-index: 1;
-}
-
-[dir="ltr"] .header-item-help {
-    margin-right: -4.75rem;
-}
-
-[dir="rtl"] .header-item-help {
-    margin-left: -4.75rem;
 }
 
 .help-button {
