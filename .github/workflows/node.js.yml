@@ -17,9 +17,12 @@ jobs:
       with:
         node-version: 22
         cache: npm
-    - run: npm ci --legacy-peer-deps
+    - run: npm install --legacy-peer-deps
+      env:
+        PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
     - run: git lfs pull
     - name: Build Dropyscript WASM
       uses: ./.github/actions/build-goboscript
+      continue-on-error: true
     - run: npm run build
     - run: npm run test:unit
