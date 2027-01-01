@@ -1,5 +1,5 @@
-<img src="images/chickenmod.png" alt="ChickenMod" width="40%">
-<big>🐣 Chicken Mod GUI</big>
+<p align="center"><img src="images/chickenmod.png" alt="ChickenMod" width="40%"></p>
+<h1 align="center">ChickenMod `GUI`</h1>
 
 > A GUI For ChickenMod, a main repo for combine all repo into one 🐔
 ## License
