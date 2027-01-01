@@ -53618,39 +53618,16 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 
 .gui_flex-wrapper_zZPgR {
     display: flex;
-
-    /*
-        Make 2 columns:
-        a) for the blocks + workspace panes, and
-        b) for combined stage menu + stage + sprite/stage selectors
-    */
     flex-direction: row;
     height: 100%;
-
-    /*
-        Stop scrollbar popping in and out from scratch-blocks border issue
-        https://github.com/LLK/scratch-gui/issues/318
-        TW: and also fix double horizontal scrollbar at some screen sizes in paint editor
-    */
     overflow: hidden;
 }
 
 .gui_editor-wrapper_w4WEQ {
-    /*
-        This is carefully balanced--  the minimum width at which the GUI will be displayed is 1024px.
-        At that size, the stage pane is 408px wide, with \$space of padding to each side.
-        However, we must also add the border width to the stage pane. All-in-all, the stage pane's final width is
-        408px + (\$space + \$stage-standard-border-width * 2) (one border & padding per left/right side).
-
-        @todo This is in place to prevent "doubling up" of horizontal scrollbars in narrow windows, but there are likely
-        much better ways to solve that (e.g. undo #2124, remove this flex-basis entirely). However, they run their own
-        risks of breaking things, so let's just leave this as-is for the time being.
-    */
     flex-basis: calc(1024px - 408px - ((0.5rem + 0.0625rem) * 2));
     flex-grow: 1;
     flex-shrink: 0;
     position: relative;
-
     display: flex;
     flex-direction: column;
 }
@@ -53659,16 +53636,15 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
     height: 2.75rem;
     width: 100%;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     flex-shrink: 0;
-    gap: 0.25rem;
-    padding: 0.25rem;
+    gap: 0.35rem;
+    padding: 0.25rem 0.5rem;
 
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-weight: 500;
+    font-weight: 600;
     font-size: 0.80rem;
 
-    /* Overrides for react-tabs styling */
     margin: 0 !important;
     border-bottom: 0 !important;
 
@@ -53676,14 +53652,14 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 }
 
 .gui_tab_QF0IR {
-    height: calc((2.75rem - 0.5rem) * 0.9);
+    height: calc(2.75rem - 0.65rem);
     margin-bottom: 0;
 
-    border-radius: 1rem 1rem 0.5rem 0.5rem;
-    border: 1px solid var(--ui-black-transparent);
+    border-radius: 0.65rem;
+    border: 1px solid transparent;
 
-    padding: 0.125rem 1.25rem 0;
-    font-size: 0.75rem;
+    padding: 0 1rem;
+    font-size: 0.78rem;
 
     background-color: var(--ui-tertiary);
     color: var(--ui-text-primary-transparent);
@@ -53691,30 +53667,40 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 0.25rem;
 
+    cursor: pointer;
     -webkit-user-select: none;
-
        -moz-user-select: none;
-
         -ms-user-select: none;
-
             user-select: none;
     white-space: nowrap;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
 }
 
 .gui_tab_QF0IR:hover {
-  background-color: var(--ui-primary);
+    background-color: var(--ui-secondary);
+    color: var(--text-primary);
+    border-color: var(--ui-black-transparent);
+}
+
+.gui_tab_QF0IR:active {
+    transform: scale(0.97);
 }
 
 .gui_tab_QF0IR.gui_is-selected_UFsl5 {
-    height: calc(2.75rem - 0.5rem);
+    height: calc(2.75rem - 0.65rem);
     color: var(--looks-secondary);
     background-color: var(--ui-white);
+    border-color: var(--looks-transparent);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .gui_tab_QF0IR img {
-    width: 1.375rem;
+    width: 1.25rem;
     filter: grayscale(100%);
+    opacity: 0.75;
+    transition: filter 0.18s ease, opacity 0.18s ease;
 }
 
 [dir="ltr"] .gui_tab_QF0IR img {
@@ -53724,8 +53710,6 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 [dir="rtl"] .gui_tab_QF0IR img {
     margin-left: 0.125rem;
 }
-
-/* mirror blocks and sound tab icons */
 
 [dir="rtl"] .gui_tab_QF0IR:nth-of-type(1) img {
     transform: scaleX(-1);
@@ -53737,9 +53721,8 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 
 .gui_tab_QF0IR.gui_is-selected_UFsl5 img {
     filter: none;
+    opacity: 1;
 }
-
-/* Tab style overrides from react-tabs */
 
 .gui_tab_QF0IR.gui_is-selected_UFsl5:after {
     display: none;
@@ -53747,15 +53730,13 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 
 .gui_tab_QF0IR.gui_is-selected_UFsl5:focus {
     outline: none;
-    box-shadow: none;
-    border-color: var(--ui-black-transparent);
+    box-shadow: 0 0 0 2px var(--looks-transparent);
+    border-color: var(--looks-secondary);
 }
 
 .gui_tab_QF0IR.gui_is-selected_UFsl5:focus:after {
     display: none;
 }
-
-/* Body of the tabs */
 
 .gui_tabs_af7tX {
     position: relative;
@@ -53780,21 +53761,10 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 }
 
 .gui_stage-and-target-wrapper_QjvJN {
-    /*
-        Makes rows for children:
-          1) stage menu
-          2) stage
-          3) sprite/stage selectors
-        Only reason we need this, is so .targetWrapper, which holds the selectors,
-        goes to full vertical height of the window
-    */
     display: flex;
     flex-direction: column;
-    /* pad entire wrapper to the left and right; allow children to fill width */
     padding-left: 0.5rem;
     padding-right: 0.5rem;
-
-    /* this will only ever be as wide as the stage */
     flex-basis: 0;
 }
 
@@ -53802,16 +53772,8 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
     display: flex;
     flex-grow: 1;
     flex-basis: 0;
-
     padding-top: 0.5rem;
-    min-height: 0; /* this makes it work in Firefox */
-
-    /*
-        For making the sprite-selector a scrollable pane
-        @todo: Not working in Safari
-    */
-    /* TODO this also breaks the thermometer menu */
-    /* overflow: hidden; */
+    min-height: 0;
 }
 
 .gui_extension-button-container_KAf8J {
@@ -53824,8 +53786,16 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
     z-index: 42;
     background: var(--looks-secondary);
 
-    border: 1px solid var(--looks-secondary);
-    box-sizing: content-box; /* To match scratch-block vertical toolbox borders */
+    border: none;
+    border-radius: 0 0.75rem 0 0;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.14);
+    box-sizing: content-box;
+    transition: filter 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gui_extension-button-container_KAf8J:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.2);
 }
 
 .gui_extension-button-container_KAf8J:before {
@@ -53833,9 +53803,10 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
     position: absolute;
     top: calc(calc(-1 * 15px) - 1px);
     left: -1px;
-    background: linear-gradient(rgba(0, 0, 0, 0),rgba(0, 0, 0, 0.15));
+    background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.12));
     height: 15px;
     width: calc(100% + 0.5px);
+    pointer-events: none;
 }
 
 .gui_extension-button_V2B5K {
@@ -53849,11 +53820,19 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
        -moz-user-select: none;
         -ms-user-select: none;
             user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .gui_extension-button-icon_pZL12 {
     width: 1.75rem;
     height: 1.75rem;
+    transition: transform 0.18s ease;
+}
+
+.gui_extension-button_V2B5K:hover .gui_extension-button-icon_pZL12 {
+    transform: scale(1.08);
 }
 
 [dir="rtl"] .gui_extension-button-icon_pZL12 {
@@ -53863,8 +53842,6 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 .gui_extension-button_V2B5K > div {
     margin-top: 0;
 }
-
-/* Sprite Selection Watermark */
 
 .gui_watermark_G_Q4G {
     position: absolute;
@@ -53880,14 +53857,10 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
     left: 1.25rem;
 }
 
-/* Menu */
-
 .gui_menu-bar-position_nzITJ {
     position: relative;
     z-index: 491;
 }
-
-/* Alerts */
 
 .gui_alerts-container_kiiNN {
     display: flex;
@@ -53895,20 +53868,13 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
     width: 100%;
     z-index: 490;
     position: absolute;
-    margin-top: 53px;
+    margin-top: 56px;
     pointer-events: none;
 }
-
-/*
-    Make the (background) page not scrollable when modals are open
-    This CSS class is automatically added to the body when react-modal is open
-*/
 
 .ReactModal__Body--open {
     overflow: hidden;
 }
-
-/* when in the browser's fullscreen mode, we need to put our own background to avoid just having black */
 
 .gui_fullscreen-background_MULkR {
     position: absolute;
@@ -53916,10 +53882,9 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
     left: 0;
     width: 100%;
     height: 100%;
-    /* overridden by JS; this will be used if the browser can't understand that color */
     background-color: white;
 }
-`, "",{"version":3,"sources":["webpack://./src/components/gui/gui.css"],"names":[],"mappings":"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","sourcesContent":["/* make sure to keep these in sync with other constants,\ne.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */\n\n/* layout contants from `layout-constants.js` */\n\n/* overridden by src/lib/themes/guiHelpers.js */\n\n/*\n    Contains constants for the z-index values of elements that are part of the global stack context.\n    In other words, z-index values that are \"inside\" a component are not added here.\n    This prevents conflicts between identical z-index values in different components.\n*/\n\n/* Toolbox z-index: 40; set in scratch-blocks */\n\n/* tooltips should go over add buttons if they overlap */\n\n/* monitors go over add buttons */\n\n/* \"ask\" block text input goes above monitors */\n\n/* menu-bar should go over monitors, alerts and tutorials */\n\n/* behind menu-bar */\n\n/* Block drag z-index: 1000; default 50 is overriden in blocks.css */\n\n/* so it is draggable into other panes */\n\n/* behind modals */\n\n/* behind modals */\n\n/* in most interfaces, the context menu is always on top */\n\n.page-wrapper {\n    height: 100%;\n}\n\n.body-wrapper {\n    height: calc(100% - 3rem);\n    background-color: var(--ui-primary);\n}\n\n.body-wrapper * {\n    box-sizing: border-box;\n}\n\n.flex-wrapper {\n    display: flex;\n\n    /*\n        Make 2 columns:\n        a) for the blocks + workspace panes, and\n        b) for combined stage menu + stage + sprite/stage selectors\n    */\n    flex-direction: row;\n    height: 100%;\n\n    /*\n        Stop scrollbar popping in and out from scratch-blocks border issue\n        https://github.com/LLK/scratch-gui/issues/318\n        TW: and also fix double horizontal scrollbar at some screen sizes in paint editor\n    */\n    overflow: hidden;\n}\n\n.editor-wrapper {\n    /*\n        This is carefully balanced--  the minimum width at which the GUI will be displayed is 1024px.\n        At that size, the stage pane is 408px wide, with $space of padding to each side.\n        However, we must also add the border width to the stage pane. All-in-all, the stage pane's final width is\n        408px + ($space + $stage-standard-border-width * 2) (one border & padding per left/right side).\n\n        @todo This is in place to prevent \"doubling up\" of horizontal scrollbars in narrow windows, but there are likely\n        much better ways to solve that (e.g. undo #2124, remove this flex-basis entirely). However, they run their own\n        risks of breaking things, so let's just leave this as-is for the time being.\n    */\n    flex-basis: calc(1024px - 408px - ((0.5rem + 0.0625rem) * 2));\n    flex-grow: 1;\n    flex-shrink: 0;\n    position: relative;\n\n    display: flex;\n    flex-direction: column;\n}\n\n.tab-list {\n    height: 2.75rem;\n    width: 100%;\n    display: flex;\n    align-items: flex-end;\n    flex-shrink: 0;\n    gap: 0.25rem;\n    padding: 0.25rem;\n\n    font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n    font-weight: 500;\n    font-size: 0.80rem;\n\n    /* Overrides for react-tabs styling */\n    margin: 0 !important;\n    border-bottom: 0 !important;\n\n    color: var(--text-primary);\n}\n\n.tab {\n    height: calc((2.75rem - 0.5rem) * 0.9);\n    margin-bottom: 0;\n\n    border-radius: 1rem 1rem 0.5rem 0.5rem;\n    border: 1px solid var(--ui-black-transparent);\n\n    padding: 0.125rem 1.25rem 0;\n    font-size: 0.75rem;\n\n    background-color: var(--ui-tertiary);\n    color: var(--ui-text-primary-transparent);\n\n    display: flex;\n    justify-content: center;\n    align-items: center;\n\n    -webkit-user-select: none;\n\n       -moz-user-select: none;\n\n        -ms-user-select: none;\n\n            user-select: none;\n    white-space: nowrap;\n}\n\n.tab:hover {\n  background-color: var(--ui-primary);\n}\n\n.tab.is-selected {\n    height: calc(2.75rem - 0.5rem);\n    color: var(--looks-secondary);\n    background-color: var(--ui-white);\n}\n\n.tab img {\n    width: 1.375rem;\n    filter: grayscale(100%);\n}\n\n[dir=\"ltr\"] .tab img {\n    margin-right: 0.125rem;\n}\n\n[dir=\"rtl\"] .tab img {\n    margin-left: 0.125rem;\n}\n\n/* mirror blocks and sound tab icons */\n\n[dir=\"rtl\"] .tab:nth-of-type(1) img {\n    transform: scaleX(-1);\n}\n\n[dir=\"rtl\"] .tab:nth-of-type(3) img {\n    transform: scaleX(-1);\n}\n\n.tab.is-selected img {\n    filter: none;\n}\n\n/* Tab style overrides from react-tabs */\n\n.tab.is-selected:after {\n    display: none;\n}\n\n.tab.is-selected:focus {\n    outline: none;\n    box-shadow: none;\n    border-color: var(--ui-black-transparent);\n}\n\n.tab.is-selected:focus:after {\n    display: none;\n}\n\n/* Body of the tabs */\n\n.tabs {\n    position: relative;\n    flex-grow: 1;\n    display: flex;\n    flex-direction: column;\n}\n\n.tab-panel {\n    position: relative;\n    flex-grow: 1;\n    display: none;\n}\n\n.tab-panel.is-selected {\n    display: flex;\n}\n\n.blocks-wrapper {\n    flex-grow: 1;\n    position: relative;\n}\n\n.stage-and-target-wrapper {\n    /*\n        Makes rows for children:\n          1) stage menu\n          2) stage\n          3) sprite/stage selectors\n        Only reason we need this, is so .targetWrapper, which holds the selectors,\n        goes to full vertical height of the window\n    */\n    display: flex;\n    flex-direction: column;\n    /* pad entire wrapper to the left and right; allow children to fill width */\n    padding-left: 0.5rem;\n    padding-right: 0.5rem;\n\n    /* this will only ever be as wide as the stage */\n    flex-basis: 0;\n}\n\n.target-wrapper {\n    display: flex;\n    flex-grow: 1;\n    flex-basis: 0;\n\n    padding-top: 0.5rem;\n    min-height: 0; /* this makes it work in Firefox */\n\n    /*\n        For making the sprite-selector a scrollable pane\n        @todo: Not working in Safari\n    */\n    /* TODO this also breaks the thermometer menu */\n    /* overflow: hidden; */\n}\n\n.extension-button-container {\n    width: 3.75rem;\n    height: 3.25rem;\n    position: absolute;\n    bottom: 0;\n    left: 0;\n    right: 0;\n    z-index: 42;\n    background: var(--looks-secondary);\n\n    border: 1px solid var(--looks-secondary);\n    box-sizing: content-box; /* To match scratch-block vertical toolbox borders */\n}\n\n.extension-button-container:before {\n    content: \"\";\n    position: absolute;\n    top: calc(calc(-1 * 15px) - 1px);\n    left: -1px;\n    background: linear-gradient(rgba(0, 0, 0, 0),rgba(0, 0, 0, 0.15));\n    height: 15px;\n    width: calc(100% + 0.5px);\n}\n\n.extension-button {\n    background: none;\n    border: none;\n    outline: none;\n    width: 100%;\n    height: 100%;\n    cursor: pointer;\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n}\n\n.extension-button-icon {\n    width: 1.75rem;\n    height: 1.75rem;\n}\n\n[dir=\"rtl\"] .extension-button-icon {\n    transform: scaleX(-1);\n}\n\n.extension-button > div {\n    margin-top: 0;\n}\n\n/* Sprite Selection Watermark */\n\n.watermark {\n    position: absolute;\n    top: 1.25rem;\n    pointer-events: none;\n}\n\n[dir=\"ltr\"] .watermark {\n    right: 1.25rem;\n}\n\n[dir=\"rtl\"] .watermark {\n    left: 1.25rem;\n}\n\n/* Menu */\n\n.menu-bar-position {\n    position: relative;\n    z-index: 491;\n}\n\n/* Alerts */\n\n.alerts-container {\n    display: flex;\n    justify-content: center;\n    width: 100%;\n    z-index: 490;\n    position: absolute;\n    margin-top: 53px;\n    pointer-events: none;\n}\n\n/*\n    Make the (background) page not scrollable when modals are open\n    This CSS class is automatically added to the body when react-modal is open\n*/\n\n:global(.ReactModal__Body--open) {\n    overflow: hidden;\n}\n\n/* when in the browser's fullscreen mode, we need to put our own background to avoid just having black */\n\n.fullscreen-background {\n    position: absolute;\n    top: 0;\n    left: 0;\n    width: 100%;\n    height: 100%;\n    /* overridden by JS; this will be used if the browser can't understand that color */\n    background-color: white;\n}\n"],"sourceRoot":""}]);
+`, "",{"version":3,"sources":["webpack://./src/components/gui/gui.css"],"names":[],"mappings":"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","sourcesContent":["/* make sure to keep these in sync with other constants,\ne.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */\n\n/* layout contants from `layout-constants.js` */\n\n/* overridden by src/lib/themes/guiHelpers.js */\n\n/*\n    Contains constants for the z-index values of elements that are part of the global stack context.\n    In other words, z-index values that are \"inside\" a component are not added here.\n    This prevents conflicts between identical z-index values in different components.\n*/\n\n/* Toolbox z-index: 40; set in scratch-blocks */\n\n/* tooltips should go over add buttons if they overlap */\n\n/* monitors go over add buttons */\n\n/* \"ask\" block text input goes above monitors */\n\n/* menu-bar should go over monitors, alerts and tutorials */\n\n/* behind menu-bar */\n\n/* Block drag z-index: 1000; default 50 is overriden in blocks.css */\n\n/* so it is draggable into other panes */\n\n/* behind modals */\n\n/* behind modals */\n\n/* in most interfaces, the context menu is always on top */\n\n.page-wrapper {\n    height: 100%;\n}\n\n.body-wrapper {\n    height: calc(100% - 3rem);\n    background-color: var(--ui-primary);\n}\n\n.body-wrapper * {\n    box-sizing: border-box;\n}\n\n.flex-wrapper {\n    display: flex;\n    flex-direction: row;\n    height: 100%;\n    overflow: hidden;\n}\n\n.editor-wrapper {\n    flex-basis: calc(1024px - 408px - ((0.5rem + 0.0625rem) * 2));\n    flex-grow: 1;\n    flex-shrink: 0;\n    position: relative;\n    display: flex;\n    flex-direction: column;\n}\n\n.tab-list {\n    height: 2.75rem;\n    width: 100%;\n    display: flex;\n    align-items: center;\n    flex-shrink: 0;\n    gap: 0.35rem;\n    padding: 0.25rem 0.5rem;\n\n    font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n    font-weight: 600;\n    font-size: 0.80rem;\n\n    margin: 0 !important;\n    border-bottom: 0 !important;\n\n    color: var(--text-primary);\n}\n\n.tab {\n    height: calc(2.75rem - 0.65rem);\n    margin-bottom: 0;\n\n    border-radius: 0.65rem;\n    border: 1px solid transparent;\n\n    padding: 0 1rem;\n    font-size: 0.78rem;\n\n    background-color: var(--ui-tertiary);\n    color: var(--ui-text-primary-transparent);\n\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    gap: 0.25rem;\n\n    cursor: pointer;\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n    white-space: nowrap;\n    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;\n}\n\n.tab:hover {\n    background-color: var(--ui-secondary);\n    color: var(--text-primary);\n    border-color: var(--ui-black-transparent);\n}\n\n.tab:active {\n    transform: scale(0.97);\n}\n\n.tab.is-selected {\n    height: calc(2.75rem - 0.65rem);\n    color: var(--looks-secondary);\n    background-color: var(--ui-white);\n    border-color: var(--looks-transparent);\n    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);\n}\n\n.tab img {\n    width: 1.25rem;\n    filter: grayscale(100%);\n    opacity: 0.75;\n    transition: filter 0.18s ease, opacity 0.18s ease;\n}\n\n[dir=\"ltr\"] .tab img {\n    margin-right: 0.125rem;\n}\n\n[dir=\"rtl\"] .tab img {\n    margin-left: 0.125rem;\n}\n\n[dir=\"rtl\"] .tab:nth-of-type(1) img {\n    transform: scaleX(-1);\n}\n\n[dir=\"rtl\"] .tab:nth-of-type(3) img {\n    transform: scaleX(-1);\n}\n\n.tab.is-selected img {\n    filter: none;\n    opacity: 1;\n}\n\n.tab.is-selected:after {\n    display: none;\n}\n\n.tab.is-selected:focus {\n    outline: none;\n    box-shadow: 0 0 0 2px var(--looks-transparent);\n    border-color: var(--looks-secondary);\n}\n\n.tab.is-selected:focus:after {\n    display: none;\n}\n\n.tabs {\n    position: relative;\n    flex-grow: 1;\n    display: flex;\n    flex-direction: column;\n}\n\n.tab-panel {\n    position: relative;\n    flex-grow: 1;\n    display: none;\n}\n\n.tab-panel.is-selected {\n    display: flex;\n}\n\n.blocks-wrapper {\n    flex-grow: 1;\n    position: relative;\n}\n\n.stage-and-target-wrapper {\n    display: flex;\n    flex-direction: column;\n    padding-left: 0.5rem;\n    padding-right: 0.5rem;\n    flex-basis: 0;\n}\n\n.target-wrapper {\n    display: flex;\n    flex-grow: 1;\n    flex-basis: 0;\n    padding-top: 0.5rem;\n    min-height: 0;\n}\n\n.extension-button-container {\n    width: 3.75rem;\n    height: 3.25rem;\n    position: absolute;\n    bottom: 0;\n    left: 0;\n    right: 0;\n    z-index: 42;\n    background: var(--looks-secondary);\n\n    border: none;\n    border-radius: 0 0.75rem 0 0;\n    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.14);\n    box-sizing: content-box;\n    transition: filter 0.18s ease, box-shadow 0.18s ease;\n}\n\n.extension-button-container:hover {\n    filter: brightness(1.08);\n    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.2);\n}\n\n.extension-button-container:before {\n    content: \"\";\n    position: absolute;\n    top: calc(calc(-1 * 15px) - 1px);\n    left: -1px;\n    background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.12));\n    height: 15px;\n    width: calc(100% + 0.5px);\n    pointer-events: none;\n}\n\n.extension-button {\n    background: none;\n    border: none;\n    outline: none;\n    width: 100%;\n    height: 100%;\n    cursor: pointer;\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.extension-button-icon {\n    width: 1.75rem;\n    height: 1.75rem;\n    transition: transform 0.18s ease;\n}\n\n.extension-button:hover .extension-button-icon {\n    transform: scale(1.08);\n}\n\n[dir=\"rtl\"] .extension-button-icon {\n    transform: scaleX(-1);\n}\n\n.extension-button > div {\n    margin-top: 0;\n}\n\n.watermark {\n    position: absolute;\n    top: 1.25rem;\n    pointer-events: none;\n}\n\n[dir=\"ltr\"] .watermark {\n    right: 1.25rem;\n}\n\n[dir=\"rtl\"] .watermark {\n    left: 1.25rem;\n}\n\n.menu-bar-position {\n    position: relative;\n    z-index: 491;\n}\n\n.alerts-container {\n    display: flex;\n    justify-content: center;\n    width: 100%;\n    z-index: 490;\n    position: absolute;\n    margin-top: 56px;\n    pointer-events: none;\n}\n\n:global(.ReactModal__Body--open) {\n    overflow: hidden;\n}\n\n.fullscreen-background {\n    position: absolute;\n    top: 0;\n    left: 0;\n    width: 100%;\n    height: 100%;\n    background-color: white;\n}\n"],"sourceRoot":""}]);
 // Exports
 var _1 = `gui_page-wrapper_XhImG`;
 
@@ -59459,6 +59424,9 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 .stage-header_stage-header-wrapper-overlay_MKkga {
     position: fixed;
     background-color: var(--fullscreen-accent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--ui-black-transparent);
     top: 0;
     left: 0;
     right: 0;
@@ -59467,6 +59435,9 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 
 .stage-header_stage-header-wrapper-overlay_MKkga.stage-header_embedded_q5Anu {
     background-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: none;
 }
 
 .stage-header_stage-menu-wrapper_LaMSW {
@@ -59482,32 +59453,35 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 
 .stage-header_stage-size-row_gTI_9 {
     display: flex;
+    gap: 0.25rem;
 }
 
 .stage-header_stage-size-toggle-group_iTNjR {
     display: flex;
+    gap: 0.15rem;
 }
 
 .stage-header_stage-size-row_gTI_9 > *, .stage-header_unselect-wrapper_t4EZB {
-    /* Use a white background so semi-transparent selection states look correct */
     background-color: var(--ui-white);
-    border-radius: calc(0.5rem / 2);
+    border-radius: 0.55rem;
 }
 
 [dir="ltr"] .stage-header_stage-size-toggle-group_iTNjR,
 [dir="ltr"] .stage-header_settings-button_RUjGr {
-    margin-right: .2rem;
+    margin-right: 0.2rem;
 }
 
 [dir="rtl"] .stage-header_stage-size-toggle-group_iTNjR,
 [dir="rtl"] .stage-header_settings-button_RUjGr {
-    margin-left: .2rem;
+    margin-left: 0.2rem;
 }
 
 .stage-header_stage-button_g23bo {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border: 1px solid var(--ui-black-transparent);
-    border-radius: calc(0.5rem / 2);
+    border-radius: 0.55rem;
     width: calc(2rem + 2px);
     height: calc(2rem + 2px);
     background: var(--ui-white);
@@ -59517,16 +59491,26 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
         -ms-user-select: none;
             user-select: none;
     cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.stage-header_stage-button_g23bo:hover {
+    background-color: var(--ui-tertiary);
+    border-color: var(--looks-secondary);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .stage-header_stage-button_g23bo:active {
     background-color: var(--looks-transparent);
+    transform: scale(0.95);
 }
 
 .stage-header_stage-button-icon_k_WuU {
     width: 100%;
     height: 100%;
     filter: var(--filter-icon-gray);
+    transition: filter 0.15s ease;
 }
 
 [dir="rtl"] .stage-header_stage-button-icon_k_WuU {
@@ -59534,10 +59518,10 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 }
 
 .stage-header_fullscreen-buttons-row_uUYyZ {
-    /* relied on by addons */
     display: flex;
+    gap: 0.25rem;
 }
-`, "",{"version":3,"sources":["webpack://./src/components/stage-header/stage-header.css"],"names":[],"mappings":"AAAA;sDACsD;;AAEtD,+CAA+C;;AAE/C,+CAA+C;;AAE/C;;;;CAIC;;AAED,+CAA+C;;AAE/C,wDAAwD;;AAExD,iCAAiC;;AAEjC,+CAA+C;;AAE/C,2DAA2D;;AAE3D,oBAAoB;;AAEpB,oEAAoE;;AAEpE,wCAAwC;;AAExC,kBAAkB;;AAElB,kBAAkB;;AAElB,0DAA0D;;AAE1D;IACI,kBAAkB;IAClB,MAAM;AACV;;AAEA;IACI,QAAQ;AACZ;;AAEA;IACI,OAAO;AACX;;AAEA;IACI,eAAe;IACf,0CAA0C;IAC1C,MAAM;IACN,OAAO;IACP,QAAQ;IACR,YAAY;AAChB;;AAEA;IACI,6BAA6B;AACjC;;AAEA;IACI,aAAa;IACb,YAAY;IACZ,8BAA8B;IAC9B,cAAc;IACd,mBAAmB;IACnB,eAAe;IACf,mBAAmB;IACnB,sBAAsB;AAC1B;;AAEA;IACI,aAAa;AACjB;;AAEA;IACI,aAAa;AACjB;;AAEA;IACI,6EAA6E;IAC7E,iCAAiC;IACjC,+BAA+B;AACnC;;AAEA;;IAEI,mBAAmB;AACvB;;AAEA;;IAEI,kBAAkB;AACtB;;AAEA;IACI,cAAc;IACd,6CAA6C;IAC7C,+BAA+B;IAC/B,uBAAuB;IACvB,wBAAwB;IACxB,2BAA2B;IAC3B,iBAAiB;IACjB,yBAAyB;OACtB,sBAAsB;QACrB,qBAAqB;YACjB,iBAAiB;IACzB,eAAe;AACnB;;AAEA;IACI,0CAA0C;AAC9C;;AAEA;IACI,WAAW;IACX,YAAY;IACZ,+BAA+B;AACnC;;AAEA;IACI,qBAAqB;AACzB;;AAEA;IACI,wBAAwB;IACxB,aAAa;AACjB","sourcesContent":["/* make sure to keep these in sync with other constants,\ne.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */\n\n/* layout contants from `layout-constants.js` */\n\n/* overridden by src/lib/themes/guiHelpers.js */\n\n/*\n    Contains constants for the z-index values of elements that are part of the global stack context.\n    In other words, z-index values that are \"inside\" a component are not added here.\n    This prevents conflicts between identical z-index values in different components.\n*/\n\n/* Toolbox z-index: 40; set in scratch-blocks */\n\n/* tooltips should go over add buttons if they overlap */\n\n/* monitors go over add buttons */\n\n/* \"ask\" block text input goes above monitors */\n\n/* menu-bar should go over monitors, alerts and tutorials */\n\n/* behind menu-bar */\n\n/* Block drag z-index: 1000; default 50 is overriden in blocks.css */\n\n/* so it is draggable into other panes */\n\n/* behind modals */\n\n/* behind modals */\n\n/* in most interfaces, the context menu is always on top */\n\n.stage-header-wrapper {\n    position: absolute;\n    top: 0;\n}\n\n[dir=\"ltr\"] .stage-header-wrapper {\n    right: 0;\n}\n\n[dir=\"rtl\"] .stage-header-wrapper {\n    left: 0;\n}\n\n.stage-header-wrapper-overlay {\n    position: fixed;\n    background-color: var(--fullscreen-accent);\n    top: 0;\n    left: 0;\n    right: 0;\n    z-index: 500;\n}\n\n.stage-header-wrapper-overlay.embedded {\n    background-color: transparent;\n}\n\n.stage-menu-wrapper {\n    display: flex;\n    margin: auto;\n    justify-content: space-between;\n    flex-shrink: 0;\n    align-items: center;\n    height: 2.75rem;\n    padding-top: 0.5rem;\n    padding-bottom: 0.5rem;\n}\n\n.stage-size-row {\n    display: flex;\n}\n\n.stage-size-toggle-group {\n    display: flex;\n}\n\n.stage-size-row > *, .unselect-wrapper {\n    /* Use a white background so semi-transparent selection states look correct */\n    background-color: var(--ui-white);\n    border-radius: calc(0.5rem / 2);\n}\n\n[dir=\"ltr\"] .stage-size-toggle-group,\n[dir=\"ltr\"] .settings-button {\n    margin-right: .2rem;\n}\n\n[dir=\"rtl\"] .stage-size-toggle-group,\n[dir=\"rtl\"] .settings-button {\n    margin-left: .2rem;\n}\n\n.stage-button {\n    display: block;\n    border: 1px solid var(--ui-black-transparent);\n    border-radius: calc(0.5rem / 2);\n    width: calc(2rem + 2px);\n    height: calc(2rem + 2px);\n    background: var(--ui-white);\n    padding: 0.375rem;\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n    cursor: pointer;\n}\n\n.stage-button:active {\n    background-color: var(--looks-transparent);\n}\n\n.stage-button-icon {\n    width: 100%;\n    height: 100%;\n    filter: var(--filter-icon-gray);\n}\n\n[dir=\"rtl\"] .stage-button-icon {\n    transform: scaleX(-1);\n}\n\n.fullscreen-buttons-row {\n    /* relied on by addons */\n    display: flex;\n}\n"],"sourceRoot":""}]);
+`, "",{"version":3,"sources":["webpack://./src/components/stage-header/stage-header.css"],"names":[],"mappings":"AAAA;sDACsD;;AAEtD,+CAA+C;;AAE/C,+CAA+C;;AAE/C;;;;CAIC;;AAED,+CAA+C;;AAE/C,wDAAwD;;AAExD,iCAAiC;;AAEjC,+CAA+C;;AAE/C,2DAA2D;;AAE3D,oBAAoB;;AAEpB,oEAAoE;;AAEpE,wCAAwC;;AAExC,kBAAkB;;AAElB,kBAAkB;;AAElB,0DAA0D;;AAE1D;IACI,kBAAkB;IAClB,MAAM;AACV;;AAEA;IACI,QAAQ;AACZ;;AAEA;IACI,OAAO;AACX;;AAEA;IACI,eAAe;IACf,0CAA0C;IAC1C,0BAA0B;IAC1B,kCAAkC;IAClC,oDAAoD;IACpD,MAAM;IACN,OAAO;IACP,QAAQ;IACR,YAAY;AAChB;;AAEA;IACI,6BAA6B;IAC7B,qBAAqB;IACrB,6BAA6B;IAC7B,mBAAmB;AACvB;;AAEA;IACI,aAAa;IACb,YAAY;IACZ,8BAA8B;IAC9B,cAAc;IACd,mBAAmB;IACnB,eAAe;IACf,mBAAmB;IACnB,sBAAsB;AAC1B;;AAEA;IACI,aAAa;IACb,YAAY;AAChB;;AAEA;IACI,aAAa;IACb,YAAY;AAChB;;AAEA;IACI,iCAAiC;IACjC,sBAAsB;AAC1B;;AAEA;;IAEI,oBAAoB;AACxB;;AAEA;;IAEI,mBAAmB;AACvB;;AAEA;IACI,aAAa;IACb,mBAAmB;IACnB,uBAAuB;IACvB,6CAA6C;IAC7C,sBAAsB;IACtB,uBAAuB;IACvB,wBAAwB;IACxB,2BAA2B;IAC3B,iBAAiB;IACjB,yBAAyB;OACtB,sBAAsB;QACrB,qBAAqB;YACjB,iBAAiB;IACzB,eAAe;IACf,yCAAyC;IACzC,4GAA4G;AAChH;;AAEA;IACI,oCAAoC;IACpC,oCAAoC;IACpC,yCAAyC;AAC7C;;AAEA;IACI,0CAA0C;IAC1C,sBAAsB;AAC1B;;AAEA;IACI,WAAW;IACX,YAAY;IACZ,+BAA+B;IAC/B,6BAA6B;AACjC;;AAEA;IACI,qBAAqB;AACzB;;AAEA;IACI,aAAa;IACb,YAAY;AAChB","sourcesContent":["/* make sure to keep these in sync with other constants,\ne.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */\n\n/* layout contants from `layout-constants.js` */\n\n/* overridden by src/lib/themes/guiHelpers.js */\n\n/*\n    Contains constants for the z-index values of elements that are part of the global stack context.\n    In other words, z-index values that are \"inside\" a component are not added here.\n    This prevents conflicts between identical z-index values in different components.\n*/\n\n/* Toolbox z-index: 40; set in scratch-blocks */\n\n/* tooltips should go over add buttons if they overlap */\n\n/* monitors go over add buttons */\n\n/* \"ask\" block text input goes above monitors */\n\n/* menu-bar should go over monitors, alerts and tutorials */\n\n/* behind menu-bar */\n\n/* Block drag z-index: 1000; default 50 is overriden in blocks.css */\n\n/* so it is draggable into other panes */\n\n/* behind modals */\n\n/* behind modals */\n\n/* in most interfaces, the context menu is always on top */\n\n.stage-header-wrapper {\n    position: absolute;\n    top: 0;\n}\n\n[dir=\"ltr\"] .stage-header-wrapper {\n    right: 0;\n}\n\n[dir=\"rtl\"] .stage-header-wrapper {\n    left: 0;\n}\n\n.stage-header-wrapper-overlay {\n    position: fixed;\n    background-color: var(--fullscreen-accent);\n    backdrop-filter: blur(8px);\n    -webkit-backdrop-filter: blur(8px);\n    border-bottom: 1px solid var(--ui-black-transparent);\n    top: 0;\n    left: 0;\n    right: 0;\n    z-index: 500;\n}\n\n.stage-header-wrapper-overlay.embedded {\n    background-color: transparent;\n    backdrop-filter: none;\n    -webkit-backdrop-filter: none;\n    border-bottom: none;\n}\n\n.stage-menu-wrapper {\n    display: flex;\n    margin: auto;\n    justify-content: space-between;\n    flex-shrink: 0;\n    align-items: center;\n    height: 2.75rem;\n    padding-top: 0.5rem;\n    padding-bottom: 0.5rem;\n}\n\n.stage-size-row {\n    display: flex;\n    gap: 0.25rem;\n}\n\n.stage-size-toggle-group {\n    display: flex;\n    gap: 0.15rem;\n}\n\n.stage-size-row > *, .unselect-wrapper {\n    background-color: var(--ui-white);\n    border-radius: 0.55rem;\n}\n\n[dir=\"ltr\"] .stage-size-toggle-group,\n[dir=\"ltr\"] .settings-button {\n    margin-right: 0.2rem;\n}\n\n[dir=\"rtl\"] .stage-size-toggle-group,\n[dir=\"rtl\"] .settings-button {\n    margin-left: 0.2rem;\n}\n\n.stage-button {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    border: 1px solid var(--ui-black-transparent);\n    border-radius: 0.55rem;\n    width: calc(2rem + 2px);\n    height: calc(2rem + 2px);\n    background: var(--ui-white);\n    padding: 0.375rem;\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n    cursor: pointer;\n    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);\n    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;\n}\n\n.stage-button:hover {\n    background-color: var(--ui-tertiary);\n    border-color: var(--looks-secondary);\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);\n}\n\n.stage-button:active {\n    background-color: var(--looks-transparent);\n    transform: scale(0.95);\n}\n\n.stage-button-icon {\n    width: 100%;\n    height: 100%;\n    filter: var(--filter-icon-gray);\n    transition: filter 0.15s ease;\n}\n\n[dir=\"rtl\"] .stage-button-icon {\n    transform: scaleX(-1);\n}\n\n.fullscreen-buttons-row {\n    display: flex;\n    gap: 0.25rem;\n}\n"],"sourceRoot":""}]);
 // Exports
 var _1 = `stage-header_stage-header-wrapper_cReOX`;
 
@@ -59623,30 +59607,32 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
     display: flex;
     flex-direction: column;
     align-items: center;
-    position: relative; /* For the add backdrop button */
+    position: relative;
     flex-grow: 1;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     background-color: var(--ui-white);
     color: var(--text-primary);
-    border-top-left-radius: 0.5rem;
-    border-top-right-radius: 0.5rem;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
     border-color: var(--ui-black-transparent);
     border-width: 1px;
     border-style: solid;
     border-bottom: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 
 .stage-selector_stage-selector_fsJ9W.stage-selector_is-selected_Lz2kQ {
-    border-top-left-radius: .625rem;
-    border-top-right-radius: .625rem;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
     border-color: var(--looks-secondary);
-    box-shadow: 0px 0px 0px 4px var(--looks-transparent);
+    box-shadow: 0 0 0 3px var(--looks-transparent);
 }
 
 .stage-selector_stage-selector_fsJ9W:hover {
     border-color: var(--looks-secondary);
+    transform: translateY(-1px);
 }
 
 .stage-selector_header_FIlev {
@@ -59657,24 +59643,23 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
     height: calc(2.75rem - 2px);
     background-color: var(--ui-white);
     color: var(--text-primary);
-    border-top-left-radius: 0.5rem;
-    border-top-right-radius: 0.5rem;
+    border-top-left-radius: 0.68rem;
+    border-top-right-radius: 0.68rem;
     border-bottom: 1px solid var(--ui-black-transparent);
     width: 100%;
-    transition: background-color 0.25s ease;
+    transition: background-color 0.18s ease;
 }
 
 .stage-selector_header-title_t9UhC {
-    font-size: 0.625rem;
-    font-weight: bold;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
     color: var(--text-primary);
-
-    /* @todo: make this a mixin for all UI text labels */
     -webkit-user-select: none;
        -moz-user-select: none;
         -ms-user-select: none;
             user-select: none;
-    transition: color 0.25s ease;
+    transition: color 0.18s ease;
 }
 
 .stage-selector_stage-selector_fsJ9W.stage-selector_is-selected_Lz2kQ .stage-selector_header_FIlev {
@@ -59687,7 +59672,8 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 
 .stage-selector_count_FUO9X {
     padding: 0.3rem 0.75rem;
-    font-size: 0.625rem;
+    font-size: 0.65rem;
+    font-weight: 500;
     color: var(--text-primary);
     -webkit-user-select: none;
        -moz-user-select: none;
@@ -59697,7 +59683,7 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 
 .stage-selector_label_YEx5s {
     margin: 0.75rem 0 0.25rem;
-    font-size: 0.6rem;
+    font-size: 0.625rem;
     color: var(--text-primary);
     -webkit-user-select: none;
        -moz-user-select: none;
@@ -59708,14 +59694,14 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 
 .stage-selector_costume-canvas_cRPnz {
     display: block;
-    margin-top: .25rem;
+    margin-top: 0.25rem;
     width: 100%;
     -webkit-user-select: none;
        -moz-user-select: none;
         -ms-user-select: none;
             user-select: none;
     border: 1px solid var(--ui-black-transparent);
-    border-radius: .25rem;
+    border-radius: 0.45rem;
     box-shadow: inset 0 0 4px var(--shadow);
     max-width: 64px;
     max-height: 48px;
@@ -59728,11 +59714,11 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 
 .stage-selector_raised_CRDyr, .stage-selector_raised_CRDyr .stage-selector_header_FIlev {
     background-color: var(--drop-highlight);
-    transition: all 0.25s ease;
+    transition: background-color 0.18s ease, transform 0.18s ease;
 }
 
 .stage-selector_raised_CRDyr:hover {
-    transform: scale(1.05);
+    transform: scale(1.04);
 }
 
 .stage-selector_receivedBlocks_nZtOI {
@@ -59740,11 +59726,11 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 }
 
 @keyframes stage-selector_glowing_Q6XYo {
-    10% { box-shadow: 0 0 10px #7fff1e; }
-    90% { box-shadow: 0 0 10px #7fff1e; }
+    10% { box-shadow: 0 0 12px #7fff1e; }
+    90% { box-shadow: 0 0 12px #7fff1e; }
     100% { box-shadow: none; }
 }
-`, "",{"version":3,"sources":["webpack://./src/components/stage-selector/stage-selector.css"],"names":[],"mappings":"AAAA;sDACsD;;AAEtD,+CAA+C;;AAE/C,+CAA+C;;AAE/C;IACI,4BAA4B;IAC5B,aAAa;IACb,sBAAsB;IACtB,mBAAmB;IACnB,kBAAkB,EAAE,gCAAgC;IACpD,YAAY;IACZ,2DAA2D;IAC3D,iCAAiC;IACjC,0BAA0B;IAC1B,8BAA8B;IAC9B,+BAA+B;IAC/B,yCAAyC;IACzC,iBAAiB;IACjB,mBAAmB;IACnB,gBAAgB;IAChB,eAAe;IACf,0BAA0B;AAC9B;;AAEA;IACI,+BAA+B;IAC/B,gCAAgC;IAChC,oCAAoC;IACpC,oDAAoD;AACxD;;AAEA;IACI,oCAAoC;AACxC;;AAEA;IACI,aAAa;IACb,sBAAsB;IACtB,mBAAmB;IACnB,uBAAuB;IACvB,2BAA2B;IAC3B,iCAAiC;IACjC,0BAA0B;IAC1B,8BAA8B;IAC9B,+BAA+B;IAC/B,oDAAoD;IACpD,WAAW;IACX,uCAAuC;AAC3C;;AAEA;IACI,mBAAmB;IACnB,iBAAiB;IACjB,0BAA0B;;IAE1B,oDAAoD;IACpD,yBAAyB;OACtB,sBAAsB;QACrB,qBAAqB;YACjB,iBAAiB;IACzB,4BAA4B;AAChC;;AAEA;IACI,wCAAwC;AAC5C;;AAEA;IACI,cAAc;AAClB;;AAEA;IACI,uBAAuB;IACvB,mBAAmB;IACnB,0BAA0B;IAC1B,yBAAyB;OACtB,sBAAsB;QACrB,qBAAqB;YACjB,iBAAiB;AAC7B;;AAEA;IACI,yBAAyB;IACzB,iBAAiB;IACjB,0BAA0B;IAC1B,yBAAyB;OACtB,sBAAsB;QACrB,qBAAqB;YACjB,iBAAiB;IACzB,kBAAkB;AACtB;;AAEA;IACI,cAAc;IACd,kBAAkB;IAClB,WAAW;IACX,yBAAyB;OACtB,sBAAsB;QACrB,qBAAqB;YACjB,iBAAiB;IACzB,6CAA6C;IAC7C,qBAAqB;IACrB,uCAAuC;IACvC,eAAe;IACf,gBAAgB;AACpB;;AAEA;IACI,kBAAkB;IAClB,eAAe;AACnB;;AAEA;IACI,uCAAuC;IACvC,0BAA0B;AAC9B;;AAEA;IACI,sBAAsB;AAC1B;;AAEA;IACI,6CAAwB;AAC5B;;AAEA;IACI,MAAM,4BAA4B,EAAE;IACpC,MAAM,4BAA4B,EAAE;IACpC,OAAO,gBAAgB,EAAE;AAC7B","sourcesContent":["/* make sure to keep these in sync with other constants,\ne.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */\n\n/* layout contants from `layout-constants.js` */\n\n/* overridden by src/lib/themes/guiHelpers.js */\n\n.stage-selector {\n    background-clip: padding-box;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    position: relative; /* For the add backdrop button */\n    flex-grow: 1;\n    font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n    background-color: var(--ui-white);\n    color: var(--text-primary);\n    border-top-left-radius: 0.5rem;\n    border-top-right-radius: 0.5rem;\n    border-color: var(--ui-black-transparent);\n    border-width: 1px;\n    border-style: solid;\n    border-bottom: 0;\n    cursor: pointer;\n    transition: all 0.25s ease;\n}\n\n.stage-selector.is-selected {\n    border-top-left-radius: .625rem;\n    border-top-right-radius: .625rem;\n    border-color: var(--looks-secondary);\n    box-shadow: 0px 0px 0px 4px var(--looks-transparent);\n}\n\n.stage-selector:hover {\n    border-color: var(--looks-secondary);\n}\n\n.header {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    height: calc(2.75rem - 2px);\n    background-color: var(--ui-white);\n    color: var(--text-primary);\n    border-top-left-radius: 0.5rem;\n    border-top-right-radius: 0.5rem;\n    border-bottom: 1px solid var(--ui-black-transparent);\n    width: 100%;\n    transition: background-color 0.25s ease;\n}\n\n.header-title {\n    font-size: 0.625rem;\n    font-weight: bold;\n    color: var(--text-primary);\n\n    /* @todo: make this a mixin for all UI text labels */\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n    transition: color 0.25s ease;\n}\n\n.stage-selector.is-selected .header {\n    background-color: var(--looks-secondary);\n}\n\n.stage-selector.is-selected .header-title {\n    color: #ffffff;\n}\n\n.count {\n    padding: 0.3rem 0.75rem;\n    font-size: 0.625rem;\n    color: var(--text-primary);\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n}\n\n.label {\n    margin: 0.75rem 0 0.25rem;\n    font-size: 0.6rem;\n    color: var(--text-primary);\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n    text-align: center;\n}\n\n.costume-canvas {\n    display: block;\n    margin-top: .25rem;\n    width: 100%;\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n    border: 1px solid var(--ui-black-transparent);\n    border-radius: .25rem;\n    box-shadow: inset 0 0 4px var(--shadow);\n    max-width: 64px;\n    max-height: 48px;\n}\n\n.add-button {\n    position: absolute;\n    bottom: 0.75rem;\n}\n\n.raised, .raised .header {\n    background-color: var(--drop-highlight);\n    transition: all 0.25s ease;\n}\n\n.raised:hover {\n    transform: scale(1.05);\n}\n\n.receivedBlocks {\n    animation: glowing 250ms;\n}\n\n@keyframes glowing {\n    10% { box-shadow: 0 0 10px #7fff1e; }\n    90% { box-shadow: 0 0 10px #7fff1e; }\n    100% { box-shadow: none; }\n}\n"],"sourceRoot":""}]);
+`, "",{"version":3,"sources":["webpack://./src/components/stage-selector/stage-selector.css"],"names":[],"mappings":"AAAA;sDACsD;;AAEtD,+CAA+C;;AAE/C,+CAA+C;;AAE/C;IACI,4BAA4B;IAC5B,aAAa;IACb,sBAAsB;IACtB,mBAAmB;IACnB,kBAAkB;IAClB,YAAY;IACZ,2DAA2D;IAC3D,iCAAiC;IACjC,0BAA0B;IAC1B,+BAA+B;IAC/B,gCAAgC;IAChC,yCAAyC;IACzC,iBAAiB;IACjB,mBAAmB;IACnB,gBAAgB;IAChB,0CAA0C;IAC1C,eAAe;IACf,gFAAgF;AACpF;;AAEA;IACI,+BAA+B;IAC/B,gCAAgC;IAChC,oCAAoC;IACpC,8CAA8C;AAClD;;AAEA;IACI,oCAAoC;IACpC,2BAA2B;AAC/B;;AAEA;IACI,aAAa;IACb,sBAAsB;IACtB,mBAAmB;IACnB,uBAAuB;IACvB,2BAA2B;IAC3B,iCAAiC;IACjC,0BAA0B;IAC1B,+BAA+B;IAC/B,gCAAgC;IAChC,oDAAoD;IACpD,WAAW;IACX,uCAAuC;AAC3C;;AAEA;IACI,kBAAkB;IAClB,gBAAgB;IAChB,sBAAsB;IACtB,0BAA0B;IAC1B,yBAAyB;OACtB,sBAAsB;QACrB,qBAAqB;YACjB,iBAAiB;IACzB,4BAA4B;AAChC;;AAEA;IACI,wCAAwC;AAC5C;;AAEA;IACI,cAAc;AAClB;;AAEA;IACI,uBAAuB;IACvB,kBAAkB;IAClB,gBAAgB;IAChB,0BAA0B;IAC1B,yBAAyB;OACtB,sBAAsB;QACrB,qBAAqB;YACjB,iBAAiB;AAC7B;;AAEA;IACI,yBAAyB;IACzB,mBAAmB;IACnB,0BAA0B;IAC1B,yBAAyB;OACtB,sBAAsB;QACrB,qBAAqB;YACjB,iBAAiB;IACzB,kBAAkB;AACtB;;AAEA;IACI,cAAc;IACd,mBAAmB;IACnB,WAAW;IACX,yBAAyB;OACtB,sBAAsB;QACrB,qBAAqB;YACjB,iBAAiB;IACzB,6CAA6C;IAC7C,sBAAsB;IACtB,uCAAuC;IACvC,eAAe;IACf,gBAAgB;AACpB;;AAEA;IACI,kBAAkB;IAClB,eAAe;AACnB;;AAEA;IACI,uCAAuC;IACvC,6DAA6D;AACjE;;AAEA;IACI,sBAAsB;AAC1B;;AAEA;IACI,6CAAwB;AAC5B;;AAEA;IACI,MAAM,4BAA4B,EAAE;IACpC,MAAM,4BAA4B,EAAE;IACpC,OAAO,gBAAgB,EAAE;AAC7B","sourcesContent":["/* make sure to keep these in sync with other constants,\ne.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */\n\n/* layout contants from `layout-constants.js` */\n\n/* overridden by src/lib/themes/guiHelpers.js */\n\n.stage-selector {\n    background-clip: padding-box;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    position: relative;\n    flex-grow: 1;\n    font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n    background-color: var(--ui-white);\n    color: var(--text-primary);\n    border-top-left-radius: 0.75rem;\n    border-top-right-radius: 0.75rem;\n    border-color: var(--ui-black-transparent);\n    border-width: 1px;\n    border-style: solid;\n    border-bottom: 0;\n    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);\n    cursor: pointer;\n    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;\n}\n\n.stage-selector.is-selected {\n    border-top-left-radius: 0.75rem;\n    border-top-right-radius: 0.75rem;\n    border-color: var(--looks-secondary);\n    box-shadow: 0 0 0 3px var(--looks-transparent);\n}\n\n.stage-selector:hover {\n    border-color: var(--looks-secondary);\n    transform: translateY(-1px);\n}\n\n.header {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    height: calc(2.75rem - 2px);\n    background-color: var(--ui-white);\n    color: var(--text-primary);\n    border-top-left-radius: 0.68rem;\n    border-top-right-radius: 0.68rem;\n    border-bottom: 1px solid var(--ui-black-transparent);\n    width: 100%;\n    transition: background-color 0.18s ease;\n}\n\n.header-title {\n    font-size: 0.68rem;\n    font-weight: 700;\n    letter-spacing: 0.02em;\n    color: var(--text-primary);\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n    transition: color 0.18s ease;\n}\n\n.stage-selector.is-selected .header {\n    background-color: var(--looks-secondary);\n}\n\n.stage-selector.is-selected .header-title {\n    color: #ffffff;\n}\n\n.count {\n    padding: 0.3rem 0.75rem;\n    font-size: 0.65rem;\n    font-weight: 500;\n    color: var(--text-primary);\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n}\n\n.label {\n    margin: 0.75rem 0 0.25rem;\n    font-size: 0.625rem;\n    color: var(--text-primary);\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n    text-align: center;\n}\n\n.costume-canvas {\n    display: block;\n    margin-top: 0.25rem;\n    width: 100%;\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n    border: 1px solid var(--ui-black-transparent);\n    border-radius: 0.45rem;\n    box-shadow: inset 0 0 4px var(--shadow);\n    max-width: 64px;\n    max-height: 48px;\n}\n\n.add-button {\n    position: absolute;\n    bottom: 0.75rem;\n}\n\n.raised, .raised .header {\n    background-color: var(--drop-highlight);\n    transition: background-color 0.18s ease, transform 0.18s ease;\n}\n\n.raised:hover {\n    transform: scale(1.04);\n}\n\n.receivedBlocks {\n    animation: glowing 250ms;\n}\n\n@keyframes glowing {\n    10% { box-shadow: 0 0 12px #7fff1e; }\n    90% { box-shadow: 0 0 12px #7fff1e; }\n    100% { box-shadow: none; }\n}\n"],"sourceRoot":""}]);
 // Exports
 var _1 = `stage-selector_stage-selector_fsJ9W`;
 
