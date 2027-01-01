@@ -183,8 +183,7 @@
     background: $looks-secondary;
 
     border: none;
-    border-radius: 0 0.75rem 0 0;
-    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.14);
+    border-radius: 0.1rem;
     box-sizing: content-box;
     transition: filter 0.18s ease, box-shadow 0.18s ease;
 }
