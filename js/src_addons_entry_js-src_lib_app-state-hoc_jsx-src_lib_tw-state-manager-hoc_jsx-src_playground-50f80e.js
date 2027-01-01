@@ -11113,12 +11113,28 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_intl__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react-intl */ "./node_modules/react-intl/lib/index.es.js");
 /* harmony import */ var _box_box_jsx__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../box/box.jsx */ "./src/components/box/box.jsx");
 /* harmony import */ var _button_button_jsx__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../button/button.jsx */ "./src/components/button/button.jsx");
-/* harmony import */ var _close_button_close_button_jsx__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../close-button/close-button.jsx */ "./src/components/close-button/close-button.jsx");
-/* harmony import */ var _lib_assets_icon_back_svg__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../lib/assets/icon--back.svg */ "./src/lib/assets/icon--back.svg");
-/* harmony import */ var _lib_assets_icon_back_svg__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(_lib_assets_icon_back_svg__WEBPACK_IMPORTED_MODULE_8__);
-/* harmony import */ var _lib_assets_icon_help_svg__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../lib/assets/icon--help.svg */ "./src/lib/assets/icon--help.svg");
-/* harmony import */ var _lib_assets_icon_help_svg__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(_lib_assets_icon_help_svg__WEBPACK_IMPORTED_MODULE_9__);
-/* harmony import */ var _modal_css__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./modal.css */ "./src/components/modal/modal.css");
+/* harmony import */ var _lib_assets_icon_back_svg__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../lib/assets/icon--back.svg */ "./src/lib/assets/icon--back.svg");
+/* harmony import */ var _lib_assets_icon_back_svg__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(_lib_assets_icon_back_svg__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var _lib_assets_icon_help_svg__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../lib/assets/icon--help.svg */ "./src/lib/assets/icon--help.svg");
+/* harmony import */ var _lib_assets_icon_help_svg__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(_lib_assets_icon_help_svg__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var _window_close_svg__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./window--close.svg */ "./src/components/modal/window--close.svg");
+/* harmony import */ var _window_close_svg__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(_window_close_svg__WEBPACK_IMPORTED_MODULE_9__);
+/* harmony import */ var _window_min_svg__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./window--min.svg */ "./src/components/modal/window--min.svg");
+/* harmony import */ var _window_min_svg__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(_window_min_svg__WEBPACK_IMPORTED_MODULE_10__);
+/* harmony import */ var _window_max_svg__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./window--max.svg */ "./src/components/modal/window--max.svg");
+/* harmony import */ var _window_max_svg__WEBPACK_IMPORTED_MODULE_11___default = /*#__PURE__*/__webpack_require__.n(_window_max_svg__WEBPACK_IMPORTED_MODULE_11__);
+/* harmony import */ var _modal_css__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./modal.css */ "./src/components/modal/modal.css");
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != typeof t && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
+function _slicedToArray(r, e) { return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { var l, n, i, a, u = [], o = !0, f = !1; try { if (i = (e = e.call(r)).next, 0 === t) { if (Object(e) !== e) return; o = !1; } else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = !0); } catch (r) { f = !0, n = r; } finally { try { if (!o && null != e.return && (a = e.return(), Object(a) !== a)) return; } finally { if (f) throw n; } } return u; } }
+;
 
 
 
@@ -11130,48 +11146,206 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const ModalComponent = props => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement((react_modal__WEBPACK_IMPORTED_MODULE_3___default()), {
-  isOpen: true,
-  className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_modal_css__WEBPACK_IMPORTED_MODULE_10__.modalContent, props.className, {
-    [_modal_css__WEBPACK_IMPORTED_MODULE_10__.fullScreen]: props.fullScreen
-  }),
-  contentLabel: props.contentLabel,
-  overlayClassName: _modal_css__WEBPACK_IMPORTED_MODULE_10__.modalOverlay,
-  onRequestClose: props.onRequestClose
-}, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_box_box_jsx__WEBPACK_IMPORTED_MODULE_5__["default"], {
-  dir: props.isRtl ? 'rtl' : 'ltr',
-  direction: "column",
-  grow: 1
-}, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
-  className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_modal_css__WEBPACK_IMPORTED_MODULE_10__.header, props.headerClassName)
-}, props.onHelp ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
-  className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_modal_css__WEBPACK_IMPORTED_MODULE_10__.headerItem, _modal_css__WEBPACK_IMPORTED_MODULE_10__.headerItemHelp)
-}, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_button_button_jsx__WEBPACK_IMPORTED_MODULE_6__["default"], {
-  className: _modal_css__WEBPACK_IMPORTED_MODULE_10__.helpButton,
-  iconSrc: (_lib_assets_icon_help_svg__WEBPACK_IMPORTED_MODULE_9___default()),
-  onClick: props.onHelp
-}, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_4__.FormattedMessage, {
-  defaultMessage: "Help",
-  id: "gui.modal.help"
-}))) : null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
-  className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_modal_css__WEBPACK_IMPORTED_MODULE_10__.headerItem, _modal_css__WEBPACK_IMPORTED_MODULE_10__.headerItemTitle)
-}, props.headerImage ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("img", {
-  className: _modal_css__WEBPACK_IMPORTED_MODULE_10__.headerImage,
-  src: props.headerImage,
-  draggable: false
-}) : null, props.contentLabel), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
-  className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_modal_css__WEBPACK_IMPORTED_MODULE_10__.headerItem, _modal_css__WEBPACK_IMPORTED_MODULE_10__.headerItemClose)
-}, props.fullScreen ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_button_button_jsx__WEBPACK_IMPORTED_MODULE_6__["default"], {
-  className: _modal_css__WEBPACK_IMPORTED_MODULE_10__.backButton,
-  iconSrc: (_lib_assets_icon_back_svg__WEBPACK_IMPORTED_MODULE_8___default()),
-  onClick: props.onRequestClose
-}, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_4__.FormattedMessage, {
-  defaultMessage: "Back",
-  id: "gui.modal.back"
-})) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_close_button_close_button_jsx__WEBPACK_IMPORTED_MODULE_7__["default"], {
-  size: _close_button_close_button_jsx__WEBPACK_IMPORTED_MODULE_7__["default"].SIZE_LARGE,
-  onClick: props.onRequestClose
-}))), props.children));
+
+const ModalComponent = props => {
+  const _useState = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(null),
+    _useState2 = _slicedToArray(_useState, 2),
+    pos = _useState2[0],
+    setPos = _useState2[1];
+  const _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState4 = _slicedToArray(_useState3, 2),
+    isMaximized = _useState4[0],
+    setIsMaximized = _useState4[1];
+  const _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState6 = _slicedToArray(_useState5, 2),
+    isMinimized = _useState6[0],
+    setIsMinimized = _useState6[1];
+  const dragRef = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)(null);
+  const _contentRef = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)(null);
+  const isFloating = !props.fullScreen;
+  const handleHeaderMouseDown = (0,react__WEBPACK_IMPORTED_MODULE_2__.useCallback)(e => {
+    if (!isFloating || isMaximized || e.button !== 0) return;
+    if (e.target.closest('button, a, input, select')) return;
+    const el = _contentRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    dragRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: rect.left,
+      origY: rect.top
+    };
+    if (!pos) {
+      setPos({
+        x: rect.left,
+        y: rect.top
+      });
+    }
+    e.preventDefault();
+  }, [isFloating, isMaximized, pos]);
+  (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
+    const handleMouseMove = e => {
+      if (!dragRef.current) return;
+      const _dragRef$current = dragRef.current,
+        startX = _dragRef$current.startX,
+        startY = _dragRef$current.startY,
+        origX = _dragRef$current.origX,
+        origY = _dragRef$current.origY;
+      const maxX = Math.max(0, window.innerWidth - 120);
+      const maxY = Math.max(0, window.innerHeight - 40);
+      const nextX = Math.min(maxX, Math.max(-80, origX + (e.clientX - startX)));
+      const nextY = Math.min(maxY, Math.max(0, origY + (e.clientY - startY)));
+      setPos({
+        x: nextX,
+        y: nextY
+      });
+    };
+    const handleMouseUp = () => {
+      dragRef.current = null;
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseup', handleMouseUp);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, []);
+  const handleToggleMaximize = (0,react__WEBPACK_IMPORTED_MODULE_2__.useCallback)(() => {
+    if (!isFloating) return;
+    setIsMinimized(false);
+    setIsMaximized(prev => !prev);
+  }, [isFloating]);
+  const handleToggleMinimize = (0,react__WEBPACK_IMPORTED_MODULE_2__.useCallback)(() => {
+    if (!isFloating) return;
+    setIsMinimized(prev => {
+      const next = !prev;
+      if (next) setIsMaximized(false);
+      return next;
+    });
+  }, [isFloating]);
+  const modalInlineStyle = {};
+  if (isFloating) {
+    if (isMaximized) {
+      modalInlineStyle.content = {
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '100vw',
+        height: '100vh',
+        maxWidth: '100vw',
+        maxHeight: '100vh',
+        margin: 0,
+        borderRadius: 0,
+        border: 'none',
+        resize: 'none'
+      };
+    } else if (pos) {
+      modalInlineStyle.content = {
+        position: 'fixed',
+        top: pos.y,
+        left: pos.x,
+        margin: 0,
+        transform: 'none'
+      };
+    }
+    if (isMinimized) {
+      modalInlineStyle.content = _objectSpread(_objectSpread({}, modalInlineStyle.content), {}, {
+        height: 'auto',
+        minHeight: 0,
+        resize: 'none'
+      });
+    }
+  }
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement((react_modal__WEBPACK_IMPORTED_MODULE_3___default()), {
+    isOpen: true,
+    className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_modal_css__WEBPACK_IMPORTED_MODULE_12__.modalContent, props.className, {
+      [_modal_css__WEBPACK_IMPORTED_MODULE_12__.fullScreen]: props.fullScreen,
+      [_modal_css__WEBPACK_IMPORTED_MODULE_12__.isWindow]: isFloating,
+      [_modal_css__WEBPACK_IMPORTED_MODULE_12__.isMaximized]: isFloating && isMaximized,
+      [_modal_css__WEBPACK_IMPORTED_MODULE_12__.isMinimized]: isFloating && isMinimized
+    }),
+    contentLabel: props.contentLabel,
+    contentRef: node => {
+      _contentRef.current = node;
+    },
+    overlayClassName: _modal_css__WEBPACK_IMPORTED_MODULE_12__.modalOverlay,
+    style: modalInlineStyle,
+    onRequestClose: props.onRequestClose
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_box_box_jsx__WEBPACK_IMPORTED_MODULE_5__["default"], {
+    className: _modal_css__WEBPACK_IMPORTED_MODULE_12__.windowInner,
+    dir: props.isRtl ? 'rtl' : 'ltr',
+    direction: "column",
+    grow: 1
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+    className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_modal_css__WEBPACK_IMPORTED_MODULE_12__.header, props.headerClassName, {
+      [_modal_css__WEBPACK_IMPORTED_MODULE_12__.windowHeader]: isFloating
+    }),
+    onDoubleClick: handleToggleMaximize,
+    onMouseDown: handleHeaderMouseDown
+  }, props.onHelp ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+    className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_modal_css__WEBPACK_IMPORTED_MODULE_12__.headerItem, _modal_css__WEBPACK_IMPORTED_MODULE_12__.headerItemHelp)
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_button_button_jsx__WEBPACK_IMPORTED_MODULE_6__["default"], {
+    className: _modal_css__WEBPACK_IMPORTED_MODULE_12__.helpButton,
+    iconSrc: (_lib_assets_icon_help_svg__WEBPACK_IMPORTED_MODULE_8___default()),
+    onClick: props.onHelp
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_4__.FormattedMessage, {
+    defaultMessage: "Help",
+    id: "gui.modal.help"
+  }))) : null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+    className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_modal_css__WEBPACK_IMPORTED_MODULE_12__.headerItem, _modal_css__WEBPACK_IMPORTED_MODULE_12__.headerItemTitle)
+  }, props.headerImage ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("img", {
+    className: _modal_css__WEBPACK_IMPORTED_MODULE_12__.headerImage,
+    src: props.headerImage,
+    draggable: false
+  }) : null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
+    className: _modal_css__WEBPACK_IMPORTED_MODULE_12__.headerTitleText
+  }, props.contentLabel)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+    className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_modal_css__WEBPACK_IMPORTED_MODULE_12__.headerItem, _modal_css__WEBPACK_IMPORTED_MODULE_12__.headerItemClose)
+  }, props.fullScreen ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_button_button_jsx__WEBPACK_IMPORTED_MODULE_6__["default"], {
+    className: _modal_css__WEBPACK_IMPORTED_MODULE_12__.backButton,
+    iconSrc: (_lib_assets_icon_back_svg__WEBPACK_IMPORTED_MODULE_7___default()),
+    onClick: props.onRequestClose
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_intl__WEBPACK_IMPORTED_MODULE_4__.FormattedMessage, {
+    defaultMessage: "Back",
+    id: "gui.modal.back"
+  })) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+    className: _modal_css__WEBPACK_IMPORTED_MODULE_12__.winControls
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("button", {
+    "aria-label": "Minimize",
+    className: _modal_css__WEBPACK_IMPORTED_MODULE_12__.winButton,
+    title: "Minimize",
+    type: "button",
+    onClick: handleToggleMinimize
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("img", {
+    className: _modal_css__WEBPACK_IMPORTED_MODULE_12__.winIconImg,
+    draggable: false,
+    src: (_window_min_svg__WEBPACK_IMPORTED_MODULE_10___default())
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("button", {
+    "aria-label": isMaximized ? 'Restore' : 'Maximize',
+    className: _modal_css__WEBPACK_IMPORTED_MODULE_12__.winButton,
+    title: isMaximized ? 'Restore' : 'Maximize',
+    type: "button",
+    onClick: handleToggleMaximize
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("img", {
+    className: _modal_css__WEBPACK_IMPORTED_MODULE_12__.winIconImg,
+    draggable: false,
+    src: (_window_max_svg__WEBPACK_IMPORTED_MODULE_11___default())
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("button", {
+    "aria-label": "Close",
+    className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_modal_css__WEBPACK_IMPORTED_MODULE_12__.winButton, _modal_css__WEBPACK_IMPORTED_MODULE_12__.winButtonClose),
+    title: "Close",
+    type: "button",
+    onClick: props.onRequestClose
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("img", {
+    className: _modal_css__WEBPACK_IMPORTED_MODULE_12__.winIconImg,
+    draggable: false,
+    src: (_window_close_svg__WEBPACK_IMPORTED_MODULE_9___default())
+  }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+    className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_modal_css__WEBPACK_IMPORTED_MODULE_12__.windowBody, {
+      [_modal_css__WEBPACK_IMPORTED_MODULE_12__.windowBodyHidden]: isFloating && isMinimized
+    })
+  }, props.children)));
+};
 ModalComponent.propTypes = {
   children: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().node),
   className: (prop_types__WEBPACK_IMPORTED_MODULE_1___default().string),
@@ -56642,30 +56816,54 @@ var popIn = `mic-indicator_popIn_F3vg4`;
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "back-button": () => (/* binding */ _9),
+/* harmony export */   "back-button": () => (/* binding */ _15),
 /* harmony export */   backButton: () => (/* binding */ backButton),
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
-/* harmony export */   "full-screen": () => (/* binding */ _3),
+/* harmony export */   "full-screen": () => (/* binding */ _6),
 /* harmony export */   fullScreen: () => (/* binding */ fullScreen),
 /* harmony export */   header: () => (/* binding */ header),
-/* harmony export */   "header-image": () => (/* binding */ _5),
-/* harmony export */   "header-item": () => (/* binding */ _4),
-/* harmony export */   "header-item-close": () => (/* binding */ _8),
-/* harmony export */   "header-item-filter": () => (/* binding */ _6),
-/* harmony export */   "header-item-help": () => (/* binding */ _a),
-/* harmony export */   "header-item-title": () => (/* binding */ _7),
+/* harmony export */   "header-image": () => (/* binding */ _c),
+/* harmony export */   "header-item": () => (/* binding */ _b),
+/* harmony export */   "header-item-close": () => (/* binding */ _10),
+/* harmony export */   "header-item-filter": () => (/* binding */ _d),
+/* harmony export */   "header-item-help": () => (/* binding */ _16),
+/* harmony export */   "header-item-title": () => (/* binding */ _e),
+/* harmony export */   "header-title-text": () => (/* binding */ _f),
 /* harmony export */   headerImage: () => (/* binding */ headerImage),
 /* harmony export */   headerItem: () => (/* binding */ headerItem),
 /* harmony export */   headerItemClose: () => (/* binding */ headerItemClose),
 /* harmony export */   headerItemFilter: () => (/* binding */ headerItemFilter),
 /* harmony export */   headerItemHelp: () => (/* binding */ headerItemHelp),
 /* harmony export */   headerItemTitle: () => (/* binding */ headerItemTitle),
-/* harmony export */   "help-button": () => (/* binding */ _b),
+/* harmony export */   headerTitleText: () => (/* binding */ headerTitleText),
+/* harmony export */   "help-button": () => (/* binding */ _17),
 /* harmony export */   helpButton: () => (/* binding */ helpButton),
+/* harmony export */   "is-maximized": () => (/* binding */ _5),
+/* harmony export */   "is-minimized": () => (/* binding */ _4),
+/* harmony export */   "is-window": () => (/* binding */ _3),
+/* harmony export */   isMaximized: () => (/* binding */ isMaximized),
+/* harmony export */   isMinimized: () => (/* binding */ isMinimized),
+/* harmony export */   isWindow: () => (/* binding */ isWindow),
 /* harmony export */   "modal-content": () => (/* binding */ _2),
 /* harmony export */   "modal-overlay": () => (/* binding */ _1),
 /* harmony export */   modalContent: () => (/* binding */ modalContent),
-/* harmony export */   modalOverlay: () => (/* binding */ modalOverlay)
+/* harmony export */   modalOverlay: () => (/* binding */ modalOverlay),
+/* harmony export */   "win-button": () => (/* binding */ _12),
+/* harmony export */   "win-button-close": () => (/* binding */ _13),
+/* harmony export */   "win-controls": () => (/* binding */ _11),
+/* harmony export */   "win-icon-img": () => (/* binding */ _14),
+/* harmony export */   winButton: () => (/* binding */ winButton),
+/* harmony export */   winButtonClose: () => (/* binding */ winButtonClose),
+/* harmony export */   winControls: () => (/* binding */ winControls),
+/* harmony export */   winIconImg: () => (/* binding */ winIconImg),
+/* harmony export */   "window-body": () => (/* binding */ _8),
+/* harmony export */   "window-body-hidden": () => (/* binding */ _9),
+/* harmony export */   "window-header": () => (/* binding */ _a),
+/* harmony export */   "window-inner": () => (/* binding */ _7),
+/* harmony export */   windowBody: () => (/* binding */ windowBody),
+/* harmony export */   windowBodyHidden: () => (/* binding */ windowBodyHidden),
+/* harmony export */   windowHeader: () => (/* binding */ windowHeader),
+/* harmony export */   windowInner: () => (/* binding */ windowInner)
 /* harmony export */ });
 /* harmony import */ var _node_modules_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/sourceMaps.js */ "./node_modules/css-loader/dist/runtime/sourceMaps.js");
 /* harmony import */ var _node_modules_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0__);
@@ -56720,6 +56918,8 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
     z-index: 510;
     background-color: var(--ui-modal-overlay);
     color: var(--ui-modal-foreground);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
 }
 
 .modal_modal-content_ButwH * {
@@ -56729,16 +56929,41 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 .modal_modal-content_ButwH {
     margin: 100px auto;
     outline: none;
-    border: 4px solid var(--ui-white-transparent);
+    border: 1px solid var(--ui-black-transparent);
     padding: 0;
-    border-radius: 0.5rem;
+    border-radius: 6px;
     -webkit-user-select: none;
        -moz-user-select: none;
         -ms-user-select: none;
             user-select: none;
 
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
     overflow: hidden;
+    background-color: var(--ui-modal-background);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35), 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.modal_modal-content_ButwH.modal_is-window_UwKrT {
+    display: flex;
+    flex-direction: column;
+    resize: both;
+    min-width: 320px;
+    min-height: 180px;
+    max-width: 98vw;
+    max-height: 96vh;
+}
+
+.modal_modal-content_ButwH.modal_is-minimized_KiSc5 {
+    min-height: 0;
+    height: auto !important;
+    resize: none;
+}
+
+.modal_modal-content_ButwH.modal_is-maximized_q5NYW {
+    border-radius: 0;
+    border: none;
+    resize: none;
+    box-shadow: none;
 }
 
 .modal_modal-content_ButwH.modal_full-screen_tZwxG {
@@ -56757,25 +56982,38 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 
     background-color: var(--ui-secondary);
 
-    /* Default modal resets */
     margin: 0;
     border: none;
     border-radius: 0;
+    box-shadow: none;
 }
 
-/*
-    Modal header has 3 items:
-    |filter     title       x|
+.modal_window-inner_PViRM {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
 
-    Use the same width for both side item containers,
-    so that title remains centered
-*/
+.modal_window-body_gYflR {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.modal_window-body-hidden_AFYqq {
+    display: none;
+}
 
 .modal_header_cCaoO {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     justify-content: flex-start;
+    align-items: center;
     height: 3.125rem;
 
     box-sizing: border-box;
@@ -56783,15 +57021,26 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
     background-color: var(--ui-modal-header-background);
     color: var(--ui-modal-header-foreground);
 
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 1rem;
-    font-weight: normal;
+    font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.modal_window-header_mvcnm {
+    height: 2.35rem;
+    cursor: move;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal_window-header_mvcnm:active {
+    cursor: grabbing;
 }
 
 .modal_header-item_NHiKj {
     display: flex;
     align-items: center;
-    padding: 1rem;
+    padding: 0 0.75rem;
     text-decoration: none;
     -webkit-user-select: none;
        -moz-user-select: none;
@@ -56807,6 +57056,12 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
     margin-left: 0.5rem;
 }
 
+.modal_header-image_Bah_r {
+    width: 1rem;
+    height: 1rem;
+    object-fit: contain;
+}
+
 .modal_header-item-filter_NNfh4 {
     display: flex;
     flex-basis: 20rem;
@@ -56815,22 +57070,26 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 
 .modal_header-item-title_mB3Md {
     flex-grow: 1;
-    flex-shrink: 0;
-    justify-content: center;
+    flex-shrink: 1;
+    min-width: 0;
+    justify-content: flex-start;
     -webkit-user-select: none;
        -moz-user-select: none;
         -ms-user-select: none;
             user-select: none;
-    letter-spacing: 0.4px;
-    cursor: default;
+    letter-spacing: 0.2px;
+    cursor: inherit;
+    padding-left: 0.85rem;
 }
 
-[dir="ltr"] .modal_header-item-title_mB3Md {
-    margin: 0 -20rem 0 0;
+.modal_header-title-text_Y8lQ4 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-[dir="rtl"] .modal_header-item-title_mB3Md {
-    margin: 0 0 0 -20rem;
+.modal_full-screen_tZwxG .modal_header-item-title_mB3Md {
+    justify-content: center;
 }
 
 .modal_full-screen_tZwxG [dir="ltr"] .modal_header-item-title_mB3Md {
@@ -56842,14 +57101,65 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 }
 
 .modal_header-item-close_XEfNI {
-    flex-basis: 20rem;
+    flex: 0 0 auto;
     justify-content: flex-end;
+    padding: 0;
+    height: 100%;
     z-index: 1;
 }
 
 .modal_full-screen_tZwxG .modal_header-item-close_XEfNI {
     order: -1;
+    flex-basis: 20rem;
     justify-content: flex-start;
+    padding: 1rem;
+}
+
+/* Windows 10 Title-bar Buttons */
+
+.modal_win-controls_vwqs5 {
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+}
+
+.modal_win-button__C91Q {
+    width: 2.85rem;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ui-modal-header-foreground);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.modal_win-button__C91Q:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.modal_win-button__C91Q:active {
+    background-color: rgba(255, 255, 255, 0.24);
+}
+
+.modal_win-button-close_lMtup:hover {
+    background-color: #e81123;
+}
+
+.modal_win-button-close_lMtup:active {
+    background-color: #b80c1a;
+}
+
+.modal_win-icon-img_CnjGP {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    pointer-events: none;
+    filter: invert(1);
 }
 
 .modal_back-button_t6o8T {
@@ -56863,16 +57173,8 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 }
 
 .modal_header-item-help_r6R8g {
-    padding: 0;
+    padding: 0 0 0 0.5rem;
     z-index: 1;
-}
-
-[dir="ltr"] .modal_header-item-help_r6R8g {
-    margin-right: -4.75rem;
-}
-
-[dir="rtl"] .modal_header-item-help_r6R8g {
-    margin-left: -4.75rem;
 }
 
 .modal_help-button_ECodz {
@@ -56887,7 +57189,7 @@ e.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */
 [dir="rtl"] .modal_help-button_ECodz {
     padding-left: 0;
 }
-`, "",{"version":3,"sources":["webpack://./src/components/modal/modal.css"],"names":[],"mappings":"AAAA,+CAA+C;;AAE/C;sDACsD;;AAEtD,+CAA+C;;AAE/C;;;;CAIC;;AAED,+CAA+C;;AAE/C,wDAAwD;;AAExD,iCAAiC;;AAEjC,+CAA+C;;AAE/C,2DAA2D;;AAE3D,oBAAoB;;AAEpB,oEAAoE;;AAEpE,wCAAwC;;AAExC,kBAAkB;;AAElB,kBAAkB;;AAElB,0DAA0D;;AAE1D;IACI,eAAe;IACf,MAAM;IACN,OAAO;IACP,QAAQ;IACR,SAAS;IACT,YAAY;IACZ,yCAAyC;IACzC,iCAAiC;AACrC;;AAEA;IACI,sBAAsB;AAC1B;;AAEA;IACI,kBAAkB;IAClB,aAAa;IACb,6CAA6C;IAC7C,UAAU;IACV,qBAAqB;IACrB,yBAAyB;OACtB,sBAAsB;QACrB,qBAAqB;YACjB,iBAAiB;;IAEzB,2DAA2D;IAC3D,gBAAgB;AACpB;;AAEA;IACI,kBAAkB;;IAElB,aAAa;IACb,YAAY;IACZ,WAAW;;IAEX,gBAAgB;IAChB,mCAAmC;IACnC,yBAAyB;OACtB,sBAAsB;QACrB,qBAAqB;YACjB,iBAAiB;;IAEzB,qCAAqC;;IAErC,yBAAyB;IACzB,SAAS;IACT,YAAY;IACZ,gBAAgB;AACpB;;AAEA;;;;;;CAMC;;AAED;IACI,aAAa;IACb,mBAAmB;IACnB,iBAAiB;IACjB,2BAA2B;IAC3B,gBAAgB;;IAEhB,sBAAsB;IACtB,WAAW;IACX,mDAAmD;IACnD,wCAAwC;;IAExC,2DAA2D;IAC3D,eAAe;IACf,mBAAmB;AACvB;;AAEA;IACI,aAAa;IACb,mBAAmB;IACnB,aAAa;IACb,qBAAqB;IACrB,yBAAyB;OACtB,sBAAsB;QACrB,qBAAqB;YACjB,iBAAiB;AAC7B;;AAEA;IACI,oBAAoB;AACxB;;AAEA;IACI,mBAAmB;AACvB;;AAEA;IACI,aAAa;IACb,iBAAiB;IACjB,2BAA2B;AAC/B;;AAEA;IACI,YAAY;IACZ,cAAc;IACd,uBAAuB;IACvB,yBAAyB;OACtB,sBAAsB;QACrB,qBAAqB;YACjB,iBAAiB;IACzB,qBAAqB;IACrB,eAAe;AACnB;;AAEA;IACI,oBAAoB;AACxB;;AAEA;IACI,oBAAoB;AACxB;;AAEA;IACI,oBAAoB;AACxB;;AAEA;IACI,oBAAoB;AACxB;;AAEA;IACI,iBAAiB;IACjB,yBAAyB;IACzB,UAAU;AACd;;AAEA;IACI,SAAS;IACT,2BAA2B;AAC/B;;AAEA;IACI,mBAAmB;IACnB,gBAAgB;IAChB,eAAe;AACnB;;AAEA;IACI,qBAAqB;AACzB;;AAEA;IACI,UAAU;IACV,UAAU;AACd;;AAEA;IACI,sBAAsB;AAC1B;;AAEA;IACI,qBAAqB;AACzB;;AAEA;IACI,mBAAmB;IACnB,kBAAkB;AACtB;;AAEA;IACI,gBAAgB;AACpB;;AAEA;IACI,eAAe;AACnB","sourcesContent":["/* overridden by src/lib/themes/guiHelpers.js */\n\n/* make sure to keep these in sync with other constants,\ne.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */\n\n/* layout contants from `layout-constants.js` */\n\n/*\n    Contains constants for the z-index values of elements that are part of the global stack context.\n    In other words, z-index values that are \"inside\" a component are not added here.\n    This prevents conflicts between identical z-index values in different components.\n*/\n\n/* Toolbox z-index: 40; set in scratch-blocks */\n\n/* tooltips should go over add buttons if they overlap */\n\n/* monitors go over add buttons */\n\n/* \"ask\" block text input goes above monitors */\n\n/* menu-bar should go over monitors, alerts and tutorials */\n\n/* behind menu-bar */\n\n/* Block drag z-index: 1000; default 50 is overriden in blocks.css */\n\n/* so it is draggable into other panes */\n\n/* behind modals */\n\n/* behind modals */\n\n/* in most interfaces, the context menu is always on top */\n\n.modal-overlay {\n    position: fixed;\n    top: 0;\n    left: 0;\n    right: 0;\n    bottom: 0;\n    z-index: 510;\n    background-color: var(--ui-modal-overlay);\n    color: var(--ui-modal-foreground);\n}\n\n.modal-content * {\n    box-sizing: border-box;\n}\n\n.modal-content {\n    margin: 100px auto;\n    outline: none;\n    border: 4px solid var(--ui-white-transparent);\n    padding: 0;\n    border-radius: 0.5rem;\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n\n    font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n    overflow: hidden;\n}\n\n.modal-content.full-screen {\n    position: absolute;\n\n    display: flex;\n    height: 100%;\n    width: 100%;\n\n    overflow-y: auto;\n    -webkit-overflow-scrolling: 'touch';\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n\n    background-color: var(--ui-secondary);\n\n    /* Default modal resets */\n    margin: 0;\n    border: none;\n    border-radius: 0;\n}\n\n/*\n    Modal header has 3 items:\n    |filter     title       x|\n\n    Use the same width for both side item containers,\n    so that title remains centered\n*/\n\n.header {\n    display: flex;\n    flex-direction: row;\n    flex-wrap: nowrap;\n    justify-content: flex-start;\n    height: 3.125rem;\n\n    box-sizing: border-box;\n    width: 100%;\n    background-color: var(--ui-modal-header-background);\n    color: var(--ui-modal-header-foreground);\n\n    font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n    font-size: 1rem;\n    font-weight: normal;\n}\n\n.header-item {\n    display: flex;\n    align-items: center;\n    padding: 1rem;\n    text-decoration: none;\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n}\n\n[dir=\"ltr\"] .header-image {\n    margin-right: 0.5rem;\n}\n\n[dir=\"rtl\"] .header-image {\n    margin-left: 0.5rem;\n}\n\n.header-item-filter {\n    display: flex;\n    flex-basis: 20rem;\n    justify-content: flex-start;\n}\n\n.header-item-title {\n    flex-grow: 1;\n    flex-shrink: 0;\n    justify-content: center;\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n    letter-spacing: 0.4px;\n    cursor: default;\n}\n\n[dir=\"ltr\"] .header-item-title {\n    margin: 0 -20rem 0 0;\n}\n\n[dir=\"rtl\"] .header-item-title {\n    margin: 0 0 0 -20rem;\n}\n\n.full-screen [dir=\"ltr\"] .header-item-title {\n    margin: 0 0 0 -20rem;\n}\n\n.full-screen [dir=\"rtl\"] .header-item-title {\n    margin: 0 -20rem 0 0;\n}\n\n.header-item-close {\n    flex-basis: 20rem;\n    justify-content: flex-end;\n    z-index: 1;\n}\n\n.full-screen .header-item-close {\n    order: -1;\n    justify-content: flex-start;\n}\n\n.back-button {\n    font-weight: normal;\n    padding-right: 0;\n    padding-left: 0;\n}\n\n[dir=\"rtl\"] .back-button img {\n    transform: scaleX(-1);\n}\n\n.header-item-help {\n    padding: 0;\n    z-index: 1;\n}\n\n[dir=\"ltr\"] .header-item-help {\n    margin-right: -4.75rem;\n}\n\n[dir=\"rtl\"] .header-item-help {\n    margin-left: -4.75rem;\n}\n\n.help-button {\n    font-weight: normal;\n    font-size: 0.75rem;\n}\n\n[dir=\"ltr\"] .help-button {\n    padding-right: 0;\n}\n\n[dir=\"rtl\"] .help-button {\n    padding-left: 0;\n}\n"],"sourceRoot":""}]);
+`, "",{"version":3,"sources":["webpack://./src/components/modal/modal.css"],"names":[],"mappings":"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","sourcesContent":["/* overridden by src/lib/themes/guiHelpers.js */\n\n/* make sure to keep these in sync with other constants,\ne.g. STAGE_DIMENSION_DEFAULTS in lib/screen-utils.js */\n\n/* layout contants from `layout-constants.js` */\n\n/*\n    Contains constants for the z-index values of elements that are part of the global stack context.\n    In other words, z-index values that are \"inside\" a component are not added here.\n    This prevents conflicts between identical z-index values in different components.\n*/\n\n/* Toolbox z-index: 40; set in scratch-blocks */\n\n/* tooltips should go over add buttons if they overlap */\n\n/* monitors go over add buttons */\n\n/* \"ask\" block text input goes above monitors */\n\n/* menu-bar should go over monitors, alerts and tutorials */\n\n/* behind menu-bar */\n\n/* Block drag z-index: 1000; default 50 is overriden in blocks.css */\n\n/* so it is draggable into other panes */\n\n/* behind modals */\n\n/* behind modals */\n\n/* in most interfaces, the context menu is always on top */\n\n.modal-overlay {\n    position: fixed;\n    top: 0;\n    left: 0;\n    right: 0;\n    bottom: 0;\n    z-index: 510;\n    background-color: var(--ui-modal-overlay);\n    color: var(--ui-modal-foreground);\n    backdrop-filter: blur(2px);\n    -webkit-backdrop-filter: blur(2px);\n}\n\n.modal-content * {\n    box-sizing: border-box;\n}\n\n.modal-content {\n    margin: 100px auto;\n    outline: none;\n    border: 1px solid var(--ui-black-transparent);\n    padding: 0;\n    border-radius: 6px;\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n\n    font-family: \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n    overflow: hidden;\n    background-color: var(--ui-modal-background);\n    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35), 0 2px 10px rgba(0, 0, 0, 0.2);\n}\n\n.modal-content.is-window {\n    display: flex;\n    flex-direction: column;\n    resize: both;\n    min-width: 320px;\n    min-height: 180px;\n    max-width: 98vw;\n    max-height: 96vh;\n}\n\n.modal-content.is-minimized {\n    min-height: 0;\n    height: auto !important;\n    resize: none;\n}\n\n.modal-content.is-maximized {\n    border-radius: 0;\n    border: none;\n    resize: none;\n    box-shadow: none;\n}\n\n.modal-content.full-screen {\n    position: absolute;\n\n    display: flex;\n    height: 100%;\n    width: 100%;\n\n    overflow-y: auto;\n    -webkit-overflow-scrolling: 'touch';\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n\n    background-color: var(--ui-secondary);\n\n    margin: 0;\n    border: none;\n    border-radius: 0;\n    box-shadow: none;\n}\n\n.window-inner {\n    display: flex;\n    flex-direction: column;\n    width: 100%;\n    height: 100%;\n    min-height: 0;\n}\n\n.window-body {\n    display: flex;\n    flex-direction: column;\n    flex: 1 1 auto;\n    min-height: 0;\n    overflow: auto;\n}\n\n.window-body-hidden {\n    display: none;\n}\n\n.header {\n    display: flex;\n    flex-direction: row;\n    flex-wrap: nowrap;\n    justify-content: flex-start;\n    align-items: center;\n    height: 3.125rem;\n\n    box-sizing: border-box;\n    width: 100%;\n    background-color: var(--ui-modal-header-background);\n    color: var(--ui-modal-header-foreground);\n\n    font-family: \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n    font-size: 0.95rem;\n    font-weight: 500;\n    flex-shrink: 0;\n}\n\n.window-header {\n    height: 2.35rem;\n    cursor: move;\n    border-bottom: 1px solid rgba(255, 255, 255, 0.08);\n}\n\n.window-header:active {\n    cursor: grabbing;\n}\n\n.header-item {\n    display: flex;\n    align-items: center;\n    padding: 0 0.75rem;\n    text-decoration: none;\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n}\n\n[dir=\"ltr\"] .header-image {\n    margin-right: 0.5rem;\n}\n\n[dir=\"rtl\"] .header-image {\n    margin-left: 0.5rem;\n}\n\n.header-image {\n    width: 1rem;\n    height: 1rem;\n    object-fit: contain;\n}\n\n.header-item-filter {\n    display: flex;\n    flex-basis: 20rem;\n    justify-content: flex-start;\n}\n\n.header-item-title {\n    flex-grow: 1;\n    flex-shrink: 1;\n    min-width: 0;\n    justify-content: flex-start;\n    -webkit-user-select: none;\n       -moz-user-select: none;\n        -ms-user-select: none;\n            user-select: none;\n    letter-spacing: 0.2px;\n    cursor: inherit;\n    padding-left: 0.85rem;\n}\n\n.header-title-text {\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n.full-screen .header-item-title {\n    justify-content: center;\n}\n\n.full-screen [dir=\"ltr\"] .header-item-title {\n    margin: 0 0 0 -20rem;\n}\n\n.full-screen [dir=\"rtl\"] .header-item-title {\n    margin: 0 -20rem 0 0;\n}\n\n.header-item-close {\n    flex: 0 0 auto;\n    justify-content: flex-end;\n    padding: 0;\n    height: 100%;\n    z-index: 1;\n}\n\n.full-screen .header-item-close {\n    order: -1;\n    flex-basis: 20rem;\n    justify-content: flex-start;\n    padding: 1rem;\n}\n\n/* Windows 10 Title-bar Buttons */\n\n.win-controls {\n    display: flex;\n    align-items: stretch;\n    height: 100%;\n}\n\n.win-button {\n    width: 2.85rem;\n    height: 100%;\n    border: none;\n    background: transparent;\n    color: var(--ui-modal-header-foreground);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    padding: 0;\n    margin: 0;\n    cursor: pointer;\n    transition: background-color 0.12s ease;\n}\n\n.win-button:hover {\n    background-color: rgba(255, 255, 255, 0.14);\n}\n\n.win-button:active {\n    background-color: rgba(255, 255, 255, 0.24);\n}\n\n.win-button-close:hover {\n    background-color: #e81123;\n}\n\n.win-button-close:active {\n    background-color: #b80c1a;\n}\n\n.win-icon-img {\n    width: 14px;\n    height: 14px;\n    object-fit: contain;\n    pointer-events: none;\n    filter: invert(1);\n}\n\n.back-button {\n    font-weight: normal;\n    padding-right: 0;\n    padding-left: 0;\n}\n\n[dir=\"rtl\"] .back-button img {\n    transform: scaleX(-1);\n}\n\n.header-item-help {\n    padding: 0 0 0 0.5rem;\n    z-index: 1;\n}\n\n.help-button {\n    font-weight: normal;\n    font-size: 0.75rem;\n}\n\n[dir=\"ltr\"] .help-button {\n    padding-right: 0;\n}\n\n[dir=\"rtl\"] .help-button {\n    padding-left: 0;\n}\n"],"sourceRoot":""}]);
 // Exports
 var _1 = `modal_modal-overlay_n1MI0`;
 
@@ -56895,32 +57197,68 @@ var modalOverlay = `modal_modal-overlay_n1MI0`;
 var _2 = `modal_modal-content_ButwH`;
 
 var modalContent = `modal_modal-content_ButwH`;
-var _3 = `modal_full-screen_tZwxG`;
+var _3 = `modal_is-window_UwKrT`;
+
+var isWindow = `modal_is-window_UwKrT`;
+var _4 = `modal_is-minimized_KiSc5`;
+
+var isMinimized = `modal_is-minimized_KiSc5`;
+var _5 = `modal_is-maximized_q5NYW`;
+
+var isMaximized = `modal_is-maximized_q5NYW`;
+var _6 = `modal_full-screen_tZwxG`;
 
 var fullScreen = `modal_full-screen_tZwxG`;
+var _7 = `modal_window-inner_PViRM`;
+
+var windowInner = `modal_window-inner_PViRM`;
+var _8 = `modal_window-body_gYflR`;
+
+var windowBody = `modal_window-body_gYflR`;
+var _9 = `modal_window-body-hidden_AFYqq`;
+
+var windowBodyHidden = `modal_window-body-hidden_AFYqq`;
 var header = `modal_header_cCaoO`;
-var _4 = `modal_header-item_NHiKj`;
+var _a = `modal_window-header_mvcnm`;
+
+var windowHeader = `modal_window-header_mvcnm`;
+var _b = `modal_header-item_NHiKj`;
 
 var headerItem = `modal_header-item_NHiKj`;
-var _5 = `modal_header-image_Bah_r`;
+var _c = `modal_header-image_Bah_r`;
 
 var headerImage = `modal_header-image_Bah_r`;
-var _6 = `modal_header-item-filter_NNfh4`;
+var _d = `modal_header-item-filter_NNfh4`;
 
 var headerItemFilter = `modal_header-item-filter_NNfh4`;
-var _7 = `modal_header-item-title_mB3Md`;
+var _e = `modal_header-item-title_mB3Md`;
 
 var headerItemTitle = `modal_header-item-title_mB3Md`;
-var _8 = `modal_header-item-close_XEfNI`;
+var _f = `modal_header-title-text_Y8lQ4`;
+
+var headerTitleText = `modal_header-title-text_Y8lQ4`;
+var _10 = `modal_header-item-close_XEfNI`;
 
 var headerItemClose = `modal_header-item-close_XEfNI`;
-var _9 = `modal_back-button_t6o8T`;
+var _11 = `modal_win-controls_vwqs5`;
+
+var winControls = `modal_win-controls_vwqs5`;
+var _12 = `modal_win-button__C91Q`;
+
+var winButton = `modal_win-button__C91Q`;
+var _13 = `modal_win-button-close_lMtup`;
+
+var winButtonClose = `modal_win-button-close_lMtup`;
+var _14 = `modal_win-icon-img_CnjGP`;
+
+var winIconImg = `modal_win-icon-img_CnjGP`;
+var _15 = `modal_back-button_t6o8T`;
 
 var backButton = `modal_back-button_t6o8T`;
-var _a = `modal_header-item-help_r6R8g`;
+var _16 = `modal_header-item-help_r6R8g`;
 
 var headerItemHelp = `modal_header-item-help_r6R8g`;
-var _b = `modal_help-button_ECodz`;
+var _17 = `modal_help-button_ECodz`;
 
 var helpButton = `modal_help-button_ECodz`;
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
@@ -66838,18 +67176,42 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "header-item-filter": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["header-item-filter"]),
 /* harmony export */   "header-item-help": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["header-item-help"]),
 /* harmony export */   "header-item-title": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["header-item-title"]),
+/* harmony export */   "header-title-text": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["header-title-text"]),
 /* harmony export */   headerImage: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.headerImage),
 /* harmony export */   headerItem: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.headerItem),
 /* harmony export */   headerItemClose: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.headerItemClose),
 /* harmony export */   headerItemFilter: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.headerItemFilter),
 /* harmony export */   headerItemHelp: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.headerItemHelp),
 /* harmony export */   headerItemTitle: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.headerItemTitle),
+/* harmony export */   headerTitleText: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.headerTitleText),
 /* harmony export */   "help-button": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["help-button"]),
 /* harmony export */   helpButton: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.helpButton),
+/* harmony export */   "is-maximized": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["is-maximized"]),
+/* harmony export */   "is-minimized": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["is-minimized"]),
+/* harmony export */   "is-window": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["is-window"]),
+/* harmony export */   isMaximized: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.isMaximized),
+/* harmony export */   isMinimized: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.isMinimized),
+/* harmony export */   isWindow: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.isWindow),
 /* harmony export */   "modal-content": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["modal-content"]),
 /* harmony export */   "modal-overlay": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["modal-overlay"]),
 /* harmony export */   modalContent: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.modalContent),
-/* harmony export */   modalOverlay: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.modalOverlay)
+/* harmony export */   modalOverlay: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.modalOverlay),
+/* harmony export */   "win-button": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["win-button"]),
+/* harmony export */   "win-button-close": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["win-button-close"]),
+/* harmony export */   "win-controls": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["win-controls"]),
+/* harmony export */   "win-icon-img": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["win-icon-img"]),
+/* harmony export */   winButton: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.winButton),
+/* harmony export */   winButtonClose: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.winButtonClose),
+/* harmony export */   winControls: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.winControls),
+/* harmony export */   winIconImg: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.winIconImg),
+/* harmony export */   "window-body": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["window-body"]),
+/* harmony export */   "window-body-hidden": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["window-body-hidden"]),
+/* harmony export */   "window-header": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["window-header"]),
+/* harmony export */   "window-inner": () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__["window-inner"]),
+/* harmony export */   windowBody: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.windowBody),
+/* harmony export */   windowBodyHidden: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.windowBodyHidden),
+/* harmony export */   windowHeader: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.windowHeader),
+/* harmony export */   windowInner: () => (/* reexport safe */ _node_modules_css_loader_dist_cjs_js_ruleSet_1_rules_1_oneOf_2_use_1_node_modules_postcss_loader_src_index_js_ruleSet_1_rules_1_oneOf_2_use_2_modal_css__WEBPACK_IMPORTED_MODULE_6__.windowInner)
 /* harmony export */ });
 /* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
 /* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
@@ -70644,6 +71006,36 @@ module.exports = __webpack_require__.p + "static/assets/4c4a76f108a96dfdb795fced
 (module, __unused_webpack_exports, __webpack_require__) {
 
 module.exports = __webpack_require__.p + "static/assets/a72a652fdc84dc6983d3cc9596c36a26.svg";
+
+/***/ },
+
+/***/ "./src/components/modal/window--close.svg"
+/*!************************************************!*\
+  !*** ./src/components/modal/window--close.svg ***!
+  \************************************************/
+(module) {
+
+module.exports = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjx0aXRsZT54PC90aXRsZT48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0xOCA2TDYgMThNNiA2bDEyIDEyIi8+PC9zdmc+Cg=="
+
+/***/ },
+
+/***/ "./src/components/modal/window--max.svg"
+/*!**********************************************!*\
+  !*** ./src/components/modal/window--max.svg ***!
+  \**********************************************/
+(module) {
+
+module.exports = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjx0aXRsZT5zcXVhcmU8L3RpdGxlPjxyZWN0IHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgeD0iMyIgeT0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiByeD0iMiIvPjwvc3ZnPgo="
+
+/***/ },
+
+/***/ "./src/components/modal/window--min.svg"
+/*!**********************************************!*\
+  !*** ./src/components/modal/window--min.svg ***!
+  \**********************************************/
+(module) {
+
+module.exports = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjx0aXRsZT5hcnJvdy1kb3duLXRvLWxpbmU8L3RpdGxlPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTEyIDE3VjNtLTYgOGw2IDZsNi02bTEgMTBINSIvPjwvc3ZnPgo="
 
 /***/ },
 
