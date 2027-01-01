@@ -1610,6 +1610,9 @@ class Cast {
    * @returns {number} Negative number if v1 < v2; 0 if equal; positive otherwise.
    */
   static compare(v1, v2) {
+    if (typeof v1 === 'number' && typeof v2 === 'number' && !Number.isNaN(v1) && !Number.isNaN(v2)) {
+      return v1 === v2 ? 0 : v1 - v2;
+    }
     let n1 = Number(v1);
     let n2 = Number(v2);
     if (n1 === 0 && isNotActuallyZero(v1)) {
@@ -4193,4 +4196,4 @@ __webpack_require__.g.ScratchExtensions = createScratchX(__webpack_require__.g.S
 
 /******/ })()
 ;
-//# sourceMappingURL=extension-worker.4405b0ba5e1fb875830f.js.map
+//# sourceMappingURL=extension-worker.43b53fe351f48ad5f2ce.js.map
